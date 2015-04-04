@@ -1,7 +1,4 @@
-# sensiC:  
-
-
-An R package for sensitive analysis in comparative methods.
+`sensiC`: an R package for sensitive analysis in comparative methods.
 
 ---
 How to help?
