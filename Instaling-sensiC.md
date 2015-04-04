@@ -1,4 +1,4 @@
-First install package `devtools` (you should skip this with you have `devtools`)  
+First install package `devtools` (you can skip this if you have `devtools` package installed)  
 
     install.packages("devtools")
     devtools::install_github("paternogbc/sensiC")
