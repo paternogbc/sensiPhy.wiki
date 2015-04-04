@@ -22,12 +22,12 @@
   https://github.com/paternogbc/sensiC  
 
 
-> A BibTeX entry for LaTeX users is
+    A BibTeX entry for LaTeX users is
 
-  @Manual{,
+    @Manual{,
     title = {sensiC: Sensitive  analysis for comparative methods},
     author = {Gustavo Brant Paterno and Caterina Perone},
     year = {2015},
     note = {R package version 0.1.1},
     url = {https://github.com/paternogbc/sensiC},
-  }
+    }
