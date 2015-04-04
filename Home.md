@@ -15,7 +15,21 @@
  * `variPgls`: Pgls analysis accounting for intraspecific variability and phylogenetic uncertainty
  * `sensi_plot`: Graphical sensitive analysis for comparative methods
 
-### Citation:
+### How to cite?
 Gustavo Brant Paterno and Caterina Perone (2015). sensiC: Sensitive analysis for
   comparative methods. R package version 0.1.1.
   https://github.com/paternogbc/sensiC
+
+Gustavo Brant Paterno and Caterina Perone (2015). sensiC: Sensitive analysis for
+  comparative methods. R package version 0.1.1.
+  https://github.com/paternogbc/sensiC
+
+A BibTeX entry for LaTeX users is
+
+  @Manual{,
+    title = {sensiC: Sensitive  analysis for comparative methods},
+    author = {Gustavo Brant Paterno and Caterina Perone},
+    year = {2015},
+    note = {R package version 0.1.1},
+    url = {https://github.com/paternogbc/sensiC},
+  }
