@@ -14,3 +14,8 @@
  * `influ_gls`: Analysis of influential points for gls phylogenetic regression
  * `variPgls`: Pgls analysis accounting for intraspecific variability and phylogenetic uncertainty
  * `sensi_plot`: Graphical sensitive analysis for comparative methods
+
+### Citation:
+Gustavo Brant Paterno and Caterina Perone (2015). sensiC: Sensitive analysis for
+  comparative methods. R package version 0.1.1.
+  https://github.com/paternogbc/sensiC
