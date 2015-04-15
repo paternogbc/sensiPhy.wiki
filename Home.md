@@ -17,9 +17,9 @@
 
 ### How to cite?  
 
-> Gustavo Brant Paterno and Caterina Perone (2015). sensiC: Sensitive analysis for
-  comparative methods. R package version 0.1.1.
-  https://github.com/paternogbc/sensiC  
+> Gustavo Brant Paterno, Gijsbert Werner and Caterina Perone (2015). sensiC:
+  Sensitive analysis for comparative methods. R package version 0.1.1.
+  https://github.com/paternogbc/sensiC
 
 
     A BibTeX entry for LaTeX users is
