@@ -26,7 +26,7 @@
 
     @Manual{,
     title = {sensiC: Sensitive  analysis for comparative methods},
-    author = {Gustavo Brant Paterno and Caterina Perone},
+    author = {Gustavo Brant Paterno and Gijsbert Werner and Caterina Perone},
     year = {2015},
     note = {R package version 0.1.1},
     url = {https://github.com/paternogbc/sensiC},
