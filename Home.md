@@ -1,4 +1,4 @@
-h1. `sensiPhy`: an R package for sensitivity analysis in comparative methods.
+### `sensiPhy`: an R package for sensitivity analysis in comparative methods.
 
 
 * [[Why use sensiPhy]]? 
