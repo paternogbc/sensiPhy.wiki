@@ -1,9 +1,10 @@
-#### How to support sensiPhy
-We are happy to receive you contribution. First register at [Github](https://github.com/) and follow the guidelines below. 
+#### Thanks :smile:
+
+We are happy to receive your contribution. To be able to contribute with this project, first you need to register at [Github](https://github.com/). Once you are registered, folow the guidelines below: 
 
 #### 1. Report bugs or errors
 
-If you have any problem running `sensiPhy` functions, please the problem as a new [issue](https://github.com/paternogbc/sensiPhy/issues/new). To do this, folow the stpes below:
+If you have any problem running `sensiPhy` functions, please report the problem as a new [issue](https://github.com/paternogbc/sensiPhy/issues/new). To do this, folow the stpes below:
 
  * Create a new [issue](https://github.com/paternogbc/sensiPhy/issues/nre)
  * Name this issue as "BUG: function_name - small description"
