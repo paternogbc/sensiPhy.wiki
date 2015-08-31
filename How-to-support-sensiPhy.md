@@ -23,15 +23,11 @@ If you find a typo on `sensiPhy` documentation or if you want to make a small ch
 
 If you want to make a bigger contribution and help us with `sensiPhy` code:
 
- * Fork this [repository](https://github.com/paternogbc/sensiPhy) 
- * Implement your changes 
- * Create a pull request
- * Include a brief description 
-
-Before spending a long time working on something new, let us know on what you are working at.
-
- * Create a new [issue](https://github.com/paternogbc/sensiPhy/issues/nre)
- * Include a brief description about what you want to do and if you need any help
+1. Fork it (https://github.com/paternogbc/sensiPhy/fork)
+2. Create your feature branch (`git checkout -b my-new-feature`)
+3. Commit your changes (`git commit -am 'Add some feature'`)
+4. Push to the branch (`git push origin my-new-feature`)
+5. Create a new Pull Request
 
 #### New ideas or suggestions? 
 
