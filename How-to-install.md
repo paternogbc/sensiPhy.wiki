@@ -1,4 +1,10 @@
+You can install `sensiPhy` directly from Github.
+
 First install `devtools` (you can skip this if you have `devtools` package installed)  
 
-    install.packages("devtools")
-    devtools::install_github("paternogbc/sensiPhy")
+```{r}
+install.packages("devtools")
+devtools::install_github("paternogbc/sensiPhy")
+```
+
+If you have any problems instaling `sensiPhy`, please send us an [e-mail](paternogbc@gmail.com)
