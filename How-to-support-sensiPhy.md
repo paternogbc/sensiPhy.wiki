@@ -1,10 +1,8 @@
-#### Thanks :smile:
-
-We are happy to receive your contribution. To be able to contribute with this project, first you need to register at [Github](https://github.com/). Once you are registered, folow the guidelines below: 
+Thanks for you interest in contributing with `sensiPhy`. First you need to register at [Github](https://github.com/). You can help developing `sensiPhy` in different ways:
 
 #### 1. Report bugs or errors
 
-If you have any problem running `sensiPhy` functions, please report the problem as a new [issue](https://github.com/paternogbc/sensiPhy/issues/new). To do this, folow the stpes below:
+If you have any problem running `sensiPhy` functions, please report the problem as a new [issue](https://github.com/paternogbc/sensiPhy/issues/new). To do this, folow the steps below:
 
  * Create a new [issue](https://github.com/paternogbc/sensiPhy/issues/nre)
  * Name this issue as "BUG: function_name - small description"
@@ -14,7 +12,7 @@ If you have any problem running `sensiPhy` functions, please report the problem 
 
 #### 2. Small changes in `sensiPhy` documentation
 
-If you find a typo on `sensiPhy` documentation or if you want to make a small change on any file, you can do it online. You can search for the file you want to change at the [master branch](https://github.com/paternogbc/sensiPhy). Then:
+If you find a typo on `sensiPhy` documentation or if you want to make a small change on any file, you can do it online. Search for the file you want to change at the [master branch](https://github.com/paternogbc/sensiPhy), then:
 
  * Edit the file online
  * Save your change
@@ -25,10 +23,15 @@ If you find a typo on `sensiPhy` documentation or if you want to make a small ch
 
 If you want to make a bigger contribution and help us with `sensiPhy` code:
 
- * Fork `sensiPhy` repository 
+ * Fork this [repository](https://github.com/paternogbc/sensiPhy) 
+ * Implement your changes 
+ * Create a pull request
+ * Include a brief description 
+
+Before spending a long time working on something new, let us know on what you are working at.
+
  * Create a new [issue](https://github.com/paternogbc/sensiPhy/issues/nre)
- * Include a brief description about what you are working at 
- * Push your changes to master and create a pull request
+ * Include a brief description about what you want to do and if you need any help
 
 #### New ideas or suggestions? 
 
