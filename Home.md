@@ -3,8 +3,8 @@
 * [[Why use sensiPhy]]?
 * [[How to support sensiPhy]]?
 * [[How to install]]?
-* [[How to cite]]?
 * [[Quick tutorial]]
+* [[How to cite]]?
 
 ---
 Contact sensiPhy developers:
