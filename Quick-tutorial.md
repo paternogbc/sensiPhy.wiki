@@ -1,5 +1,3 @@
-#### Quick tutorial:
-
 Simulating data:
 ```{r}
 set.seed(2468)
