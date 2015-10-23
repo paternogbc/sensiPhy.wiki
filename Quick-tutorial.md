@@ -21,13 +21,13 @@ summary(mod0)
 
 ```{r}
 # Run sensitive analysis:
-samp <- samp_phylolm(cont_trait1 ~ pred,data=dat,phy=tree)
+samp <- samp_phylm(cont_trait1 ~ pred,data=dat,phy=tree)
 
 # To check the results:
 head(samp$samp.model.estimates)
 
 # You can also specify the number of simulation and break intervals:
-samp2 <- samp_phylolm(cont_trait1 ~ pred,data=dat,phy=tree,
+samp2 <- samp_phylm(cont_trait1 ~ pred,data=dat,phy=tree,
                  times= 50, breaks=c(0.1,.2,.3,.4,.5,.6,.7,.8))
 ```
 
@@ -35,7 +35,7 @@ samp2 <- samp_phylolm(cont_trait1 ~ pred,data=dat,phy=tree,
 
 ```{r}
 # Run influential analysis:
-influ <- influ_phylolm(cont_trait1 ~ pred,data=dat,phy=tree)
+influ <- influ_phylm(cont_trait1 ~ pred,data=dat,phy=tree)
 # Check the results
 influ[[6]]
 # Check the most influential species:
