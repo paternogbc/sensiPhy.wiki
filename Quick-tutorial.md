@@ -1,58 +1,64 @@
-Simulating data:
+The sensiPhy package provides simple functions to perform sensitivity analysis in phylogenetic comparative methods. It uses several simulation methods to estimate the impact of different types of uncertainty on PGLS models: (i) Sampling uncertainty (sample size; influential species and clades); (ii) Phylogenetic uncertainty and (iii) Data uncertainty (intraspecific variation and measurement error).
+
+The following code describes basic usage of the main `sensiPhy` functions. Examples for linear and logistic regressions. 
+
+Loading the package and data 
 ```{r}
-set.seed(2468)
-    tree <- rtree(100)
-    pred<- rTraitCont(tree,root.value=0,sigma=1,model="BM")
-    cont_trait1 <- pred + rTraitCont(tree,model="BM",sigma=2.5)
-    bin_trait1<-rbinTrait(n=1,tree,beta=c(-1,0.5),alpha=3,
-                          X=cbind(rep(1,length(tree$tip.label)),pred))
-    dat<-data.frame(pred,cont_trait1,bin_trait1)
+set.seed(12345)
+library(sensiPhy)
+
+### Loading data:
+data(alien)
+data(primates) # se ?alien & ?primates for details about the data.
 ```
 
-Original Linear regression (PGLS):
-```{r}
-mod0 <- phylolm(cont_trait1 ~ pred, data=dat,phy=tree)
-summary(mod0)
-```
+### Sampling uncertainty:
 
-#### Sensitivity analysis with sensiPhy package:
+```{r samp_analysis, echo=T, cache=T, warning=FALSE}
+# run sampling effort analysis:
+samp <- samp_phylm(log(mass) ~ log(gesta), phy = alien$phy[[1]], data = alien$data, track = F)
 
-##### Example: Estimating sampling effort bias with `samp_phylolm`
-
-```{r}
-# Run sensitive analysis:
-samp <- samp_phylm(cont_trait1 ~ pred,data=dat,phy=tree)
-
-# To check the results:
-head(samp$samp.model.estimates)
-
-# You can also specify the number of simulation and break intervals:
-samp2 <- samp_phylm(cont_trait1 ~ pred,data=dat,phy=tree,
-                 times= 50, breaks=c(0.1,.2,.3,.4,.5,.6,.7,.8))
-```
-
-##### Example: Estimating influential species and parameter bias with `influ_phylolm`
-
-```{r}
-# Run influential analysis:
-influ <- influ_phylm(cont_trait1 ~ pred,data=dat,phy=tree)
-# Check the results
-influ[[6]]
-# Check the most influential species:
-influ[[5]]
-# Check for species that presented errors during simulations:
-influ$errors
-```
-### Visualizing Results with `sensi_plot`
-```{r}
-sensi_plot(samp)
+# You can change the number of repetitions and break intervals:
+samp2 <- samp_phylm(log(mass) ~ log(gesta), phy = alien$phy[[1]], data = alien$data,
+                    times = 100, breaks = c(0.1, 0.2, 0.3), track = F)
+# To check summary results:
+summary(samp)
+# Visual diagnostics
 sensi_plot(samp2)
-sensi_plot(influ)
-
+# You can specify which graph and parameter ("slope" or "intercept") will be printed: 
+sensi_plot(samp2, graphs = 1)
+sensi_plot(samp2, param = "intercept")
 ```
 
-### Output `samp_phylolm`:
-![Output samp_phylolm](http://i.imgur.com/YyKMEbX.jpg)
+Output from `sensi_plot(samp2)`
+![Imgur](http://i.imgur.com/eQbYlT5.png)
 
-### Output `influ_phylolm`:
-![Output samp_gls](http://i.imgur.com/gF6GuEH.jpg)
+### Influential Species:
+
+```{r influ_analysis, echo=T, cache=T, warning=FALSE}
+# run analysis:
+influ <- influ_phylm(log(mass) ~ log(gesta), phy = alien$phy[[1]], data = alien$data, track = F)
+# To check summary results:
+summary(influ)
+# Most influential speciesL
+influ$influential.species
+# Visual diagnostics
+sensi_plot(influ)
+```
+
+Output from `sensi_plot(influ)`
+
+### Influential Clades (Primates dataset):
+
+```{r clade_analysis, echo=T, cache=T, warning=FALSE}
+# run analysis:
+clade <- clade_phylm(log(sexMaturity) ~ log(adultMass), phy = primates$phy[[1]], data = primates$data,
+                     clade.col = "family", track = F)
+# To check summary results and most influential clades:
+summary(clade)
+# Visual diagnostics for clade removal:
+sensi_plot(clade, "Cercopithecidae")
+sensi_plot(clade, "Cebidae")
+```
+
+Output from `sensi_plot(clade, "Cercopithecidae")` 
