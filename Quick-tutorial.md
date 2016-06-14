@@ -1,10 +1,10 @@
-The sensiPhy package provides simple functions to perform sensitivity analysis in phylogenetic comparative methods. It uses several simulation methods to estimate the impact of different types of uncertainty on PGLS models: 
+The 'sensiPhy' package provides simple functions to perform sensitivity analysis in phylogenetic comparative methods. It uses several simulation methods to estimate the impact of different types of uncertainty on PGLS models: 
 * (i) Sampling uncertainty (sample size; influential species and clades)  
 * (ii) Phylogenetic uncertainty    
 * (iii) Data uncertainty (intraspecific variation and measurement error)  
 
 sensiPhy function use a common syntax that combines the type of uncertainty and the type of model: 
-`uncertainty.type_phylm` (for linear regressions) or `uncertainty.type_phyglm` (for logistic regressions). 
+`uncertainty.type_phylm` (for linear regressions) or `uncertainty.type_phyglm` (for logistic regressions).   
 Mandatory arguments of sensiPhy functions include: `function(formula , data, phy, ...)`
 
 The following examples describes the basic usage of `sensiPhy` functions. 
@@ -28,11 +28,11 @@ randomly removing species and detecting the effects on parameter estimates in
 a phylogenetic linear regression.  
 
 * Additional arguments:   
-__breaks:__ A vector containing the percentages of species to remove
-__times:__ The number of times species are randomly deleted for each break
+__breaks:__ A vector containing the percentages of species to remove  
+__times:__ The number of times species are randomly deleted for each break  
 
 ```{r samp_analysis, echo=T, cache=T, warning=FALSE}
-# run sampling effort analysis:
+# run analysis:
 samp <- samp_phylm(log(mass) ~ log(gesta), phy = alien$phy[[1]], data = alien$data,
                    track = F)
 
@@ -43,11 +43,11 @@ samp2 <- samp_phylm(log(mass) ~ log(gesta), phy = alien$phy[[1]], data = alien$d
 samp <- samp_phylm(log(mass) ~ log(gesta), phy = alien$phy[[1]], data = alien$data,
                    model = "kappa", track = F)
 
-# To check summary results:
+# Check results:
 summary(samp)
 # Visual diagnostics
 sensi_plot(samp2)
-# You can specify which graph and parameter ("slope" or "intercept") will be printed: 
+# You can specify which graph and parameter ("slope" or "intercept") to print: 
 sensi_plot(samp2, graphs = 1)
 sensi_plot(samp2, param = "intercept")
 ```
@@ -81,9 +81,9 @@ phylogenetic linear regression after removing clades from the analysis.
 
 * Additional arguments:   
 __clade.col:__ The name of a column in the provided data frame with clades 
-specification (a character vector with clade names).
+specification (a character vector with clade names).  
 __n.species:__ Minimum number of species in the clade in order to include this
-clade in the leave-one-out deletion analyis. Default is 5.
+clade in the leave-one-out deletion analyis. Default is 5.  
 
 ```{r clade_analysis, echo=T, cache=T, warning=FALSE}
 # run analysis:
@@ -108,7 +108,7 @@ uncertainty in trees topology.
 __times:__ Number of times to repeat the analysis with n different trees picked
 randomly in the multiPhylo file. If NULL, times = 2
 
-#### Analysis of sensitivite to phylogenetic trees:
+#### Sensitivity analysis for phylogenetic trees:
 ```{r tree_analysis, echo=T, cache=T, warning=FALSE}
 # This analysis needs a multiphylo file:
 class(alien$phy)
@@ -132,17 +132,17 @@ intraspecific variability.
 * Additional arguments:   
 __Vy:__ Name of the column containing the standard deviation or the standard 
 error of the response variable. When information is not available for one taxon,
-the value can be 0 or NA.
+the value can be 0 or NA.  
 __Vx:__ Name of the column containing the standard deviation or the standard 
 error of the predictor variable. When information is not available for one taxon,
-the value can be 0 or NA
+the value can be 0 or NA  
 __distrib:__ A character string indicating which distribution to use to generate
 a random value for the response and/or predictor variables. Default is normal
 distribution: "normal" (function rnorm). Uniform distribution: "uniform" (runif)
 Warning: we recommend to use normal distribution with Vx or Vy = standard 
-deviation of the mean.  
+deviation of the mean.    
 __times:__ Number of times to repeat the analysis with n different trees picked
-randomly in the multiPhylo file. If NULL, times = 2  
+randomly in the multiPhylo file. If NULL, times = 2   
 
 #### Sensitivity analysis for intraspecific variation and measurement error:
 ```{r intra_analysis, echo=T, cache=T, warning=FALSE}
