@@ -1,4 +1,7 @@
-The `sensiPhy` package provides simple functions to perform sensitivity analysis in phylogenetic comparative methods. It uses several simulation methods to estimate the impact of different types of uncertainty on PGLS models: 
+The 'sensiPhy' package provides simple functions to perform sensitivity analysis
+in phylogenetic comparative methods. It uses several simulation methods to 
+estimate the impact of different types of uncertainty on PGLS models:  
+
 * (i) Sampling uncertainty (sample size; influential species and clades)  
 * (ii) Phylogenetic uncertainty    
 * (iii) Data uncertainty (intraspecific variation and measurement error)  
@@ -52,7 +55,7 @@ sensi_plot(samp2, graphs = 1)
 sensi_plot(samp2, param = "intercept")
 ```
 
-Output from `sensi_plot(samp2)`
+Output from `sensi_plot(samp2)`  
 ![Imgur](http://i.imgur.com/F7Ar991.jpg)
 
 #### Sensitivity analysis for influential species:
@@ -72,7 +75,7 @@ influ$influential.species
 sensi_plot(influ)
 ```
 
-Output from `sensi_plot(influ)`
+Output from `sensi_plot(influ)`  
 ![Imgur](http://i.imgur.com/IGYGu0I.jpg)
 
 #### Sensitivity analysis for influential clades (Primates data):
@@ -96,7 +99,7 @@ sensi_plot(clade, "Cercopithecidae")
 sensi_plot(clade, "Cebidae")
 ```
 
-Output from `sensi_plot(clade, "Cebidae")` 
+Output from `sensi_plot(clade, "Cebidae")`   
 ![Imgur](http://i.imgur.com/OzNJaur.jpg)
 
 ## 2.Phylogenetic uncertainty:
@@ -121,7 +124,8 @@ summary(tree)
 # Visual diagnostics
 sensi_plot(tree)
 ```
-Output from `sensi_plot(tree)` 
+
+Output from `sensi_plot(tree)`   
 ![Imgur](http://i.imgur.com/cDhpvpA.jpg)
 
 ## 3.Data uncertainty:
@@ -156,5 +160,6 @@ summary(intra)
 # Visual diagnostics
 sensi_plot(intra)
 ```
-Output from `sensi_plot(intra)` 
+
+Output from `sensi_plot(intra)`   
 ![Imgur](http://i.imgur.com/8DHZxRx.jpg)
