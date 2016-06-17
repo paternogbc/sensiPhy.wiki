@@ -36,15 +36,14 @@ __times:__ The number of times species are randomly deleted for each break
 
 ```{r samp_analysis, echo=T, cache=T, warning=FALSE}
 # run analysis:
-samp <- samp_phylm(log(mass) ~ log(gesta), phy = alien$phy[[1]], data = alien$data,
-                   track = F)
+samp <- samp_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy[[1]], data = alien$data)
 
 # You can change the number of repetitions and break intervals:
-samp2 <- samp_phylm(log(mass) ~ log(gesta), phy = alien$phy[[1]], data = alien$data,
-                    times = 100, breaks = c(0.1, 0.2, 0.3, 0.4), track = F)
+samp2 <- samp_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy[[1]], data = alien$data,
+                    times = 100, breaks = c(0.1, 0.2, 0.3, 0.4))
 # You can change the phylogenetic model:
-samp <- samp_phylm(log(mass) ~ log(gesta), phy = alien$phy[[1]], data = alien$data,
-                   model = "kappa", track = F)
+samp <- samp_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy[[1]], data = alien$data,
+                   model = "kappa")
 
 # Check results:
 summary(samp)
@@ -56,7 +55,7 @@ sensi_plot(samp2, param = "intercept")
 ```
 
 Output from `sensi_plot(samp2)`  
-![Imgur](http://i.imgur.com/F7Ar991.jpg)
+![Imgur](http://i.imgur.com/4ic4TxJ.jpg)
 
 #### Sensitivity analysis for influential species:
 
@@ -65,7 +64,7 @@ phylogenetic linear regression, and detects influential species.
 
 ```{r influ_analysis, echo=T, cache=T, warning=FALSE}
 # run analysis:
-influ <- influ_phylm(log(mass) ~ log(gesta), phy = alien$phy[[1]], 
+influ <- influ_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy[[1]], 
                      data = alien$data, track = F)
 # To check summary results:
 summary(influ)
@@ -76,7 +75,7 @@ sensi_plot(influ)
 ```
 
 Output from `sensi_plot(influ)`  
-![Imgur](http://i.imgur.com/IGYGu0I.jpg)
+![Imgur](http://i.imgur.com/22CnzWp.jpg)
 
 #### Sensitivity analysis for influential clades (Primates data):
 The function `clade_phylm` estimate the impact on model estimates of 
@@ -100,7 +99,7 @@ sensi_plot(clade, "Cebidae")
 ```
 
 Output from `sensi_plot(clade, "Cebidae")`   
-![Imgur](http://i.imgur.com/OzNJaur.jpg)
+![Imgur](http://i.imgur.com/Cb0cH2X.jpg?1)
 
 ## 2.Phylogenetic uncertainty:
 
@@ -117,8 +116,8 @@ randomly in the multiPhylo file. If NULL, times = 2
 class(alien$phy)
 alien$phy
 # run PGLS accounting for phylogenetic uncertain:
-tree <- tree_phylm(log(mass) ~ log(gesta), phy = alien$phy, data = alien$data,
-                   times = 100, track = F)
+tree <- tree_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy, data = alien$data,
+                   times = 30)
 # To check summary results:
 summary(tree)
 # Visual diagnostics
@@ -126,7 +125,7 @@ sensi_plot(tree)
 ```
 
 Output from `sensi_plot(tree)`   
-![Imgur](http://i.imgur.com/cDhpvpA.jpg)
+![Imgur](http://i.imgur.com/D8SGHHZ.jpg)
 
 ## 3.Data uncertainty:
 
@@ -151,10 +150,8 @@ randomly in the multiPhylo file. If NULL, times = 2
 #### Sensitivity analysis for intraspecific variation and measurement error:
 ```{r intra_analysis, echo=T, cache=T, warning=FALSE}
 # run PGLS accounting for intraspecific variation:
-intra <- intra_phylm(mass ~ gesta, phy = alien$phy[[1]], data = alien$data,
-                Vy = "SD_mass", Vx = "SD_gesta", times = 100, distrib = "normal",
-                track = F)
-
+intra <- intra_phylm(gestaLen ~ log(adultMass), phy = alien$phy[[1]], data = alien$data,
+                Vy = "SD_gesta", times = 100, distrib = "normal")
 # To check summary results:
 summary(intra)
 # Visual diagnostics
@@ -162,4 +159,4 @@ sensi_plot(intra)
 ```
 
 Output from `sensi_plot(intra)`   
-![Imgur](http://i.imgur.com/8DHZxRx.jpg)
+![Imgur](http://i.imgur.com/7PFdDut.jpg)
