@@ -36,14 +36,15 @@ __times:__ The number of times species are randomly deleted for each break
 
 ```{r samp_analysis, echo=T, cache=T, warning=FALSE}
 # run analysis:
-samp <- samp_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy[[1]], data = alien$data)
+samp <- samp_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy[[1]], 
+                   data = alien$data)
 
 # You can change the number of repetitions and break intervals:
-samp2 <- samp_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy[[1]], data = alien$data,
-                    times = 100, breaks = c(0.1, 0.2, 0.3, 0.4))
+samp2 <- samp_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy[[1]], 
+                    data = alien$data, times = 100, breaks = c(0.1, 0.2, 0.3, 0.4))
 # You can change the phylogenetic model:
-samp <- samp_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy[[1]], data = alien$data,
-                   model = "kappa")
+samp <- samp_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy[[1]], 
+                   data = alien$data, model = "kappa")
 
 # Check results:
 summary(samp)
@@ -116,8 +117,8 @@ randomly in the multiPhylo file. If NULL, times = 2
 class(alien$phy)
 alien$phy
 # run PGLS accounting for phylogenetic uncertain:
-tree <- tree_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy, data = alien$data,
-                   times = 100)
+tree <- tree_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy, 
+                   data = alien$data, times = 100)
 # To check summary results:
 summary(tree)
 # Visual diagnostics
@@ -140,22 +141,23 @@ __Vx:__ Name of the column containing the standard deviation or the standard
 error of the predictor variable. When information is not available for one taxon,
 the value can be 0 or NA  
 __x.transf:__ Transformation for the response variable (e.g. log or sqrt). Please 
-use this argument instead of transforming data in the formula directly.
+use this argument instead of transforming data in the formula directly.  
 __y.transf:__ Transformation for the predictor variable (e.g. log or sqrt). Please 
-use this argument instead of transforming data in the formula directly.
+use this argument instead of transforming data in the formula directly.  
 __distrib:__ A character string indicating which distribution to use to generate
 a random value for the response and/or predictor variables. Default is normal
 distribution: "normal" (function rnorm). Uniform distribution: "uniform" (runif)
 Warning: we recommend to use normal distribution with Vx or Vy = standard 
-deviation of the mean.    
+deviation of the mean.      
 __times:__ Number of times to repeat the analysis with n different trees picked
 randomly in the multiPhylo file. If NULL, times = 2   
 
 #### Sensitivity analysis for intraspecific variation and measurement error:
 ```{r intra_analysis, echo=T, cache=T, warning=FALSE}
 # run PGLS accounting for intraspecific variation:
-intra <- intra_phylm(gestaLen ~ adultMass, phy = alien$phy[[1]], data = alien$data,
-                Vy = "SD_gesta", Vx = "SD_mass", times = 500, x.transf =log, y.transf = log)
+intra <- intra_phylm(gestaLen ~ adultMass, phy = alien$phy[[1]], 
+                     data = alien$data, Vy = "SD_gesta", Vx = "SD_mass",
+                     times = 500, x.transf = log, y.transf = log)
 # To check summary results:
 summary(intra)
 # Visual diagnostics
