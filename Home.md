@@ -6,7 +6,7 @@
 * [[How to support sensiPhy]]?
 
 ---
-Contact sensiPhy developers:
+__sensiPhy__ developers:
 * Gustavo Paterno 
 * Caterina Penoni
 * Gijsbert Werner 
