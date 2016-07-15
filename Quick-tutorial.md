@@ -1,16 +1,16 @@
-The 'sensiPhy' package provides simple functions to perform sensitivity analysis
+The __sensiPhy__ package provides simple functions to perform sensitivity analysis
 in phylogenetic comparative methods. It uses several simulation methods to 
 estimate the impact of different types of uncertainty on PGLS models:  
 
-* (i) Sampling uncertainty (sample size; influential species and clades)  
-* (ii) Phylogenetic uncertainty    
-* (iii) Data uncertainty (intraspecific variation and measurement error)  
+(i) Sampling uncertainty (sample size; influential species and clades)  
+(ii) Phylogenetic uncertainty    
+(iii) Data uncertainty (intraspecific variation and measurement error)  
 
 sensiPhy function use a common syntax that combines the type of uncertainty and the type of model: 
-`uncertainty.type_phylm` (for linear regressions) or `uncertainty.type_phyglm` (for logistic regressions).   
+*uncertainty.type_phylm* (for linear regressions) or *uncertainty.type_phyglm* (for logistic regressions).   
 Mandatory arguments of sensiPhy functions include: `function(formula , data, phy, ...)`
 
-The following examples describes the basic usage of `sensiPhy` functions. 
+The following examples describes the basic usage of __sensiPhy__ functions. 
 
 Loading the package and data 
 ```{r}
@@ -65,7 +65,7 @@ phylogenetic linear regression, and detects influential species.
 ```{r influ_analysis, echo=T, cache=T, warning=FALSE}
 # run analysis:
 influ <- influ_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy[[1]], 
-                     data = alien$data, track = F)
+                     data = alien$data)
 # To check summary results:
 summary(influ)
 # Most influential speciesL
@@ -75,7 +75,7 @@ sensi_plot(influ)
 ```
 
 Output from `sensi_plot(influ)`  
-![Imgur](http://i.imgur.com/22CnzWp.jpg)
+![Imgur](http://i.imgur.com/nQ8UBGL.jpg)
 
 #### Sensitivity analysis for influential clades (Primates data):
 The function `clade_phylm` estimate the impact on model estimates of 
@@ -99,7 +99,7 @@ sensi_plot(clade, "Cebidae")
 ```
 
 Output from `sensi_plot(clade, "Cebidae")`   
-![Imgur](http://i.imgur.com/Cb0cH2X.jpg?1)
+![clade](http://i.imgur.com/Z2deuUh.jpg)
 
 ## 2.Phylogenetic uncertainty:
 
@@ -117,7 +117,7 @@ class(alien$phy)
 alien$phy
 # run PGLS accounting for phylogenetic uncertain:
 tree <- tree_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy, data = alien$data,
-                   times = 30)
+                   times = 100)
 # To check summary results:
 summary(tree)
 # Visual diagnostics
@@ -125,7 +125,7 @@ sensi_plot(tree)
 ```
 
 Output from `sensi_plot(tree)`   
-![Imgur](http://i.imgur.com/D8SGHHZ.jpg)
+![tree](http://i.imgur.com/Wa1TnSL.jpg)
 
 ## 3.Data uncertainty:
 
@@ -139,6 +139,10 @@ the value can be 0 or NA.
 __Vx:__ Name of the column containing the standard deviation or the standard 
 error of the predictor variable. When information is not available for one taxon,
 the value can be 0 or NA  
+__x.transf:__ Transformation for the response variable (e.g. log or sqrt). Please 
+use this argument instead of transforming data in the formula directly.
+__y.transf:__ Transformation for the predictor variable (e.g. log or sqrt). Please 
+use this argument instead of transforming data in the formula directly.
 __distrib:__ A character string indicating which distribution to use to generate
 a random value for the response and/or predictor variables. Default is normal
 distribution: "normal" (function rnorm). Uniform distribution: "uniform" (runif)
@@ -150,8 +154,8 @@ randomly in the multiPhylo file. If NULL, times = 2
 #### Sensitivity analysis for intraspecific variation and measurement error:
 ```{r intra_analysis, echo=T, cache=T, warning=FALSE}
 # run PGLS accounting for intraspecific variation:
-intra <- intra_phylm(gestaLen ~ log(adultMass), phy = alien$phy[[1]], data = alien$data,
-                Vy = "SD_gesta", times = 100, distrib = "normal")
+intra <- intra_phylm(gestaLen ~ adultMass, phy = alien$phy[[1]], data = alien$data,
+                Vy = "SD_gesta", Vx = "SD_mass", times = 500, x.transf =log, y.transf = log)
 # To check summary results:
 summary(intra)
 # Visual diagnostics
@@ -159,4 +163,4 @@ sensi_plot(intra)
 ```
 
 Output from `sensi_plot(intra)`   
-![Imgur](http://i.imgur.com/7PFdDut.jpg)
+![intra](http://i.imgur.com/VvzU2kC.jpg)
