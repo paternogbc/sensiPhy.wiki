@@ -1,5 +1,3 @@
-## Installation:
-
 Install CRAN version:
 ```{r}
 install.packages("sensiPhy")
