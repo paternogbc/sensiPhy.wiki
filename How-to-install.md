@@ -1,10 +1,11 @@
-You can install __sensiPhy__ directly from Github.
+## Installation:
 
-First install `devtools` (you can skip this if you have `devtools` package installed)  
-
+Install CRAN version:
 ```{r}
-install.packages("devtools")
-devtools::install_github("paternogbc/sensiPhy")
+install.packages("sensiPhy")
 ```
 
-If you have any problems instaling __sensiPhy__, please send us an [e-mail](paternogbc@gmail.com)
+Install development version from github: 
+```{r}
+devtools::install_github("paternogbc/sensiPhy")
+```
