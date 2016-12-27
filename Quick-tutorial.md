@@ -6,7 +6,7 @@ estimate the impact of different types of uncertainty on PGLS models:
 (ii) Phylogenetic uncertainty    
 (iii) Data uncertainty (intraspecific variation and measurement error)  
 
-sensiPhy function use a common syntax that combines the type of uncertainty and the type of model: 
+sensiPhy functions use a common syntax that combines the type of uncertainty and the type of model: 
 *uncertainty.type_phylm* (for linear regressions) or *uncertainty.type_phyglm* (for logistic regressions).   
 Mandatory arguments of sensiPhy functions include: `function(formula , data, phy, ...)`
 
