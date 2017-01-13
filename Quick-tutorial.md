@@ -15,23 +15,28 @@ sensiPhy functions use a common syntax that combines the type of uncertainty and
 
 ![](http://i.imgur.com/pjIUDlm.jpg)
 
- **Function** | **Uncertainty** | **Model**  
+**Function** | **Uncertainty** | **Model**  
 ----------- | ----------- | -----------
  samp_phylm | sample size | linear regression 
  samp_phyglm | sample size | logistic regression 
- tree_phylm | phylogenetic uncertain | linear regression 
- tree_phylm | phylogenetic uncertain | logistic regression 
- intra_phylm | Data uncertainty | linear regression 
- intra_phylm | Data uncertainty | logistic regression 
-
+ influ_phylm | influential species | linear regression |
+ influ_phyglm | influential species | logistic regression |
+ clade_phylm | influential clade | linear regression |
+ clade_phyglm | influential clades | logistic regression |
+ tree_phylm | phylogenetic uncertain | linear regression |
+ tree_phylm | phylogenetic uncertain | logistic regression | 
+ intra_phylm | Data uncertainty | linear regression |
+ intra_phylm | Data uncertainty | logistic regression |  
+ 
 Mandatory arguments of these functions include: `function(formula , data, phy, ...)`  
-The following examples describes the basic usage of __sensiPhy__ functions. 
 
 #### Additional functions  
  **Function** | Description  
 ----------- | ----------- | 
 match_dataphy | Match data and phylogeny based on model formula | 
- miss.phylo.d | Calculates the phylogenetic signal for missing data |
+miss.phylo.d | Calculates the phylogenetic signal for missing data |
+
+The following examples describes the basic usage of __sensiPhy__ functions. 
 
 ## Examples:
 
