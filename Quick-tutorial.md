@@ -1,6 +1,7 @@
 ## Introduction to sensiPhy  
 ### Sensitivity Analysis for Comparative Methods
 
+#### Functions for sensitivity analysis   
 The __sensiPhy__ package provides simple functions to perform sensitivity analysis
 in phylogenetic comparative methods. It uses several simulation methods to 
 estimate the impact of different types of uncertainty on PGLS models:  
@@ -12,6 +13,8 @@ estimate the impact of different types of uncertainty on PGLS models:
 sensiPhy functions use a common syntax that combines the type of uncertainty and the type of model: 
 *uncertainty.type_phylm* (for linear regressions) or *uncertainty.type_phyglm* (for logistic regressions).   
 
+![](http://i.imgur.com/pjIUDlm.jpg)
+
  **Function** | **Uncertainty** | **Model**  
 ----------- | ----------- | -----------
  samp_phylm | sample size | linear regression 
@@ -21,8 +24,16 @@ sensiPhy functions use a common syntax that combines the type of uncertainty and
  intra_phylm | Data uncertainty | linear regression 
  intra_phylm | Data uncertainty | logistic regression 
 
-Mandatory arguments of sensiPhy functions include: `function(formula , data, phy, ...)`  
+Mandatory arguments of sensitivity analysis functions include: `function(formula , data, phy, ...)`  
 The following examples describes the basic usage of __sensiPhy__ functions. 
+
+#### Additional functions  
+ **Function** | Description  
+----------- | ----------- | 
+match_dataphy | Match data and phylogeny based on model formula | 
+ miss.phylo.d | Calculates the phylogenetic signal for missing data |
+
+## Examples:
 
 Loading the package and data 
 ```{r message=T}
@@ -33,8 +44,6 @@ library(sensiPhy)
 data(alien)
 data(primates) # see ?alien & ?primates for details about the data.
 ```
-
-<br><br> 
 
 ## 1.Sampling uncertainty
 
