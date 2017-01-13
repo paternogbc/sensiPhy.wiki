@@ -24,7 +24,7 @@ sensiPhy functions use a common syntax that combines the type of uncertainty and
  intra_phylm | Data uncertainty | linear regression 
  intra_phylm | Data uncertainty | logistic regression 
 
-Mandatory arguments of sensitivity analysis functions include: `function(formula , data, phy, ...)`  
+Mandatory arguments of these functions include: `function(formula , data, phy, ...)`  
 The following examples describes the basic usage of __sensiPhy__ functions. 
 
 #### Additional functions  
