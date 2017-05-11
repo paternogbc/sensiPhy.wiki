@@ -8,7 +8,7 @@
 ---
 __sensiPhy__ developers:
 * Gustavo Paterno 
-* Caterina Penoni
+* Caterina Penone
 * Gijsbert Werner 
 
 
