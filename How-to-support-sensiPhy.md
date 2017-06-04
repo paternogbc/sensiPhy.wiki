@@ -4,7 +4,7 @@ Thanks for you interest in contributing with `sensiPhy`. First you need to regis
 
 If you have any problem running `sensiPhy` functions, please report the problem as a new [issue](https://github.com/paternogbc/sensiPhy/issues/new). To do this, folow the steps below:
 
- * Create a new [issue](https://github.com/paternogbc/sensiPhy/issues/nre)
+ * Create a new [issue](https://github.com/paternogbc/sensiPhy/issues/new)
  * Name this issue as "BUG: function_name
  * Write a small description about your problem/error
  * If possible, include a reproducible example
