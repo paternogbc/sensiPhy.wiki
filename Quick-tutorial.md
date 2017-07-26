@@ -11,7 +11,9 @@ estimate the impact of different types of uncertainty on Phylogenetic comparativ
 (iii) Data uncertainty (intraspecific variation and measurement error)  
 
 sensiPhy functions use a common syntax that combines the type of uncertainty and the type of model: 
-*xxx_phylm* (for linear regressions) | *xxx_phyglm* (for logistic regressions) | *xxx_physig* (for phylogenetic signal) 
+* *xxx_phylm* (for linear regressions) 
+* *xxx_phyglm* (for logistic regressions)
+* *xxx_physig* (for phylogenetic signal) 
 
 ![](http://i.imgur.com/pjIUDlm.jpg)
 
