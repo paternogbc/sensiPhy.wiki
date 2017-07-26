@@ -15,21 +15,24 @@ sensiPhy functions use a common syntax that combines the type of uncertainty and
 
 ![](http://i.imgur.com/pjIUDlm.jpg)
 
-**Function** | **Uncertainty** | **Model**  
+**Function** | **Uncertainty** | **Analysis**  
 ----------- | ----------- | -----------
- samp_phylm | sample size | linear regression 
- samp_phyglm | sample size | logistic regression 
+ samp_phylm | sample size | linear regression |
+ samp_phyglm | sample size | logistic regression |
+ samp_physig | sample size | phylogenetic signal |
  influ_phylm | influential species | linear regression |
  influ_phyglm | influential species | logistic regression |
+ influ_physig | influential species | phylogenetic signal |
  clade_phylm | influential clade | linear regression |
  clade_phyglm | influential clades | logistic regression |
- tree_phylm | phylogenetic uncertain | linear regression |
- tree_phylm | phylogenetic uncertain | logistic regression | 
- intra_phylm | Data uncertainty | linear regression |
- intra_phylm | Data uncertainty | logistic regression |  
+ clade_physig | influential clades | phylogenetic signal |
+ tree_phylm | phylogenetic uncertainty | linear regression |
+ tree_phylm | phylogenetic uncertainty | logistic regression |
+ tree_physig | phylogenetic uncertainty | phylogenetic signal | 
+ intra_phylm | data uncertainty | linear regression |
+ intra_phylm | data uncertainty | logistic regression |  
+ intra_physig | data uncertainty | phylogenetic signal | 
  
-Mandatory arguments of these functions include: `function(formula , data, phy, ...)`  
-
 #### Additional functions  
  **Function** | Description  
 ----------- | ----------- | 
