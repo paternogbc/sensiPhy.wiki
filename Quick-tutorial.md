@@ -1,7 +1,6 @@
 ## Introduction to sensiPhy  
 ### Sensitivity Analysis for Comparative Methods
 
-#### Functions for sensitivity analysis   
 The __sensiPhy__ package provides simple functions to perform sensitivity analysis
 in phylogenetic comparative methods. It uses several simulation methods to 
 estimate the impact of different types of uncertainty on Phylogenetic comparative methods:  
@@ -10,13 +9,21 @@ estimate the impact of different types of uncertainty on Phylogenetic comparativ
 (ii) Phylogenetic uncertainty    
 (iii) Data uncertainty (intraspecific variation and measurement error)  
 
-sensiPhy functions use a common syntax that combines the type of uncertainty and the type of model: 
+#### Functions for sensitivity analysis   
+
+sensiPhy functions use a common syntax that combines the type of uncertainty and the type of analysis:  
 * *xxx_phylm* (for linear regressions) 
 * *xxx_phyglm* (for logistic regressions)
 * *xxx_physig* (for phylogenetic signal) 
 
+where "xxx" can be one of the 5 sensiPhy methods (see Figure below):   
+ * **Species sampling uncertainty:** `influ`; `clade`; `samp`;  
+ * **Phylogenetic uncertainty:** `tree`  
+ * **Data uncertainty:** `intra`  
+
 ![](http://i.imgur.com/pjIUDlm.jpg)
 
+#### Functions for sensitivity analysis of a single uncertainty type
 **Function** | **Uncertainty** | **Analysis**  
 ----------- | ----------- | -----------
  samp_phylm | sample size | linear regression |
