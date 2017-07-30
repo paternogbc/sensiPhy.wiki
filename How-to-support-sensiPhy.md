@@ -7,7 +7,7 @@ If you have any problem running `sensiPhy` functions, please report the problem 
  * Create a new [issue](https://github.com/paternogbc/sensiPhy/issues/new)
  * Name this issue as "BUG: function_name
  * Write a small description about your problem/error
- * If possible, include a reproducible example
+ * If possible, include a reproducible example using the R package [reprex](https://github.com/tidyverse/reprex/blob/master/README.md)
 
 #### 2. Small changes in `sensiPhy` documentation
 
