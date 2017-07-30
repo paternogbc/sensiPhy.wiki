@@ -1,4 +1,5 @@
 * [[Home]]
+* [[How to install]]?
 * [[Online tutorial]]
   * [[Sampling uncertainty]]
     * [[Influential species]]
@@ -7,7 +8,6 @@
   * [[Phylogenetic uncertainty]]
   * [[Data uncertainty]]
   * [[Interacting uncertainties]]
-* [[How to install]]?
 * [[How to support sensiPhy]]?
 * [[How to cite]]?
   
