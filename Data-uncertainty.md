@@ -3,22 +3,22 @@ The `intra` method performs Sensitivity analysis for intraspecific variation and
 ### 1 tree_phylm(): `intra` method for phylogenetic linear regression
 
 * Additional arguments:   
-  __Vy:__ Name of the column containing the standard deviation or the standard 
+ __Vy:__ Name of the column containing the standard deviation or the standard 
 error of the response variable. When information is not available for one taxon,
 the value can be 0 or NA.  
-__Vx:__ Name of the column containing the standard deviation or the standard 
+ __Vx:__ Name of the column containing the standard deviation or the standard 
 error of the predictor variable. When information is not available for one taxon,
 the value can be 0 or NA  
-__x.transf:__ Transformation for the response variable (e.g. log or sqrt). Please 
+ __x.transf:__ Transformation for the response variable (e.g. log or sqrt). Please 
 use this argument instead of transforming data in the formula directly.  
-__y.transf:__ Transformation for the predictor variable (e.g. log or sqrt). Please 
+ __y.transf:__ Transformation for the predictor variable (e.g. log or sqrt). Please 
 use this argument instead of transforming data in the formula directly.  
-__distrib:__ A character string indicating which distribution to use to generate
+ __distrib:__ A character string indicating which distribution to use to generate
 a random value for the response and/or predictor variables. Default is normal
 distribution: "normal" (function rnorm). Uniform distribution: "uniform" (runif)
 Warning: we recommend to use normal distribution with Vx or Vy = standard 
 deviation of the mean.      
-__n.intra:__ Number of times to repeat the analysis with n different trees picked
+ __n.intra:__ Number of times to repeat the analysis with n different trees picked
 randomly in the multiPhylo file. If NULL, times = 2   
 
 ``` r
