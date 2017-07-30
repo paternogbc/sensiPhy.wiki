@@ -1,9 +1,9 @@
 * [[Online tutorial]]
   * [[How to install]]?
-    * [[Sampling uncertainty]]
-    * [[Influential species]]
-    * [[Influential clades]]
-    * [[Sample size]]
+  * [[Sampling uncertainty]]
+   * [[Influential species]]
+   * [[Influential clades]]
+   * [[Sample size]]
   * [[Phylogenetic uncertainty]]
   * [[Data uncertainty]]
   * [[Interacting uncertainties]]
