@@ -1,9 +1,9 @@
-Install CRAN version:
-```{r}
+Install CRAN version (recommended):
+``` r
 install.packages("sensiPhy")
 ```
 
 Install development version from github: 
-```{r}
+``` r
 devtools::install_github("paternogbc/sensiPhy")
 ```
