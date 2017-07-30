@@ -1,4 +1,5 @@
 * [[Get started with sensiPhy]]
+  * [[Introduction to sensiPhy]]
   * [[Sampling uncertainty]]
     * [[Influential species]]
     * [[Influential clades]]
