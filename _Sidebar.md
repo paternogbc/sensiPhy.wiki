@@ -1,6 +1,5 @@
-* [[Get started with sensiPhy]]
-  * [[Introduction to sensiPhy]]
-    * [[Combine data and phylogeny ]]
+* [[Introduction to sensiPhy]]
+  * [[Combine data and phylogeny ]]
   * [[Sampling uncertainty]]
     * [[Influential species]]
     * [[Sample size]]
