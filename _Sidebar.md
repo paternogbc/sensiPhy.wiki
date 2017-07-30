@@ -1,3 +1,4 @@
+* [[Home]]
 * [[Online tutorial]]
   * [[Sampling uncertainty]]
     * [[Influential species]]
