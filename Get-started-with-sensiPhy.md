@@ -12,8 +12,7 @@ The following links provide a quick tutorial to **sensiPhy** functions and their
   * [[Data uncertainty]]
   * [[Interacting uncertainties]]
 
-## Sensitivity Analysis for Comparative Methods
-
+## Introduction to sensiPhy  
 The __sensiPhy__ package provides simple functions to perform sensitivity analysis
 in phylogenetic comparative methods. It uses several simulation methods to 
 estimate the impact of different types of uncertainty on Phylogenetic comparative methods:  
