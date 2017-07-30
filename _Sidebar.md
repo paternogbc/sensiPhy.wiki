@@ -1,6 +1,7 @@
 * [[Get started with sensiPhy]]
   * [[How to install]]?
   * [[Introduction to sensiPhy]]
+    * [[Combine data and phylogeny ]]
   * [[Sampling uncertainty]]
     * [[Influential species]]
     * [[Influential clades]]
@@ -8,7 +9,6 @@
   * [[Phylogenetic uncertainty]]
   * [[Data uncertainty]]
   * [[Interacting uncertainties]]
-  * [[Combine data and phylogeny ]]
 * [[How to support sensiPhy]]?
 * [[How to cite]]?
   
