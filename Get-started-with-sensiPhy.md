@@ -1,17 +1,3 @@
-The following links provide a quick tutorial to **sensiPhy** functions and their basic usage.
-
-**Table of content**  
-  * [[How to install]]?
-  * [[Introduction to sensiPhy]]
-    * [[Combine data and phylogeny ]]
-  * [[Sampling uncertainty]]
-    * [[Influential species]]
-    * [[Influential clades]]
-    * [[Sample size]]
-  * [[Phylogenetic uncertainty]]
-  * [[Data uncertainty]]
-  * [[Interacting uncertainties]]
-
 ## Introduction to sensiPhy  
 The __sensiPhy__ package provides simple functions to perform sensitivity analysis
 in phylogenetic comparative methods. It uses several simulation methods to 
@@ -43,3 +29,18 @@ where "xxx" can be one of the 5 sensiPhy methods (see Figure below):
 ----------- | ----------- | 
 match_dataphy | Match data and phylogeny based on model formula | 
 miss.phylo.d | Calculates the phylogenetic signal for missing data |
+
+## Get started with sensiPhy
+The following links provide a quick tutorial to **sensiPhy** functions and their basic usage.
+
+**Table of content**  
+  * [[How to install]]?
+  * [[Introduction to sensiPhy]]
+    * [[Combine data and phylogeny ]]
+  * [[Sampling uncertainty]]
+    * [[Influential species]]
+    * [[Influential clades]]
+    * [[Sample size]]
+  * [[Phylogenetic uncertainty]]
+  * [[Data uncertainty]]
+  * [[Interacting uncertainties]]
