@@ -1,5 +1,4 @@
-## Introduction to sensiPhy  
-### Sensitivity Analysis for Comparative Methods
+## Sensitivity Analysis for Comparative Methods
 
 The __sensiPhy__ package provides simple functions to perform sensitivity analysis
 in phylogenetic comparative methods. It uses several simulation methods to 
