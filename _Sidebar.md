@@ -1,5 +1,4 @@
 * [[Online tutorial]]
-  * [[How to install]]?
   * [[Sampling uncertainty]]
     * [[Influential species]]
     * [[Influential clades]]
@@ -7,6 +6,7 @@
   * [[Phylogenetic uncertainty]]
   * [[Data uncertainty]]
   * [[Interacting uncertainties]]
+* [[How to install]]?
 * [[How to support sensiPhy]]?
 * [[How to cite]]?
   
