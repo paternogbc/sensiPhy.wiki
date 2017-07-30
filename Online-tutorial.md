@@ -35,9 +35,6 @@ miss.phylo.d | Calculates the phylogenetic signal for missing data |
 ## Get started:
 The following links provide a quick tutorial to **sensiPhy** functions and their basic usage.
 
-  * [[How to install]]?
-  * [[Introduction to sensiPhy]]
-    * [[Combine data and phylogeny ]]
   * [[Sampling uncertainty]]
     * [[Influential species]]
     * [[Influential clades]]
