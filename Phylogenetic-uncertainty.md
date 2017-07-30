@@ -1,5 +1,5 @@
-The `tree` method performs sensitivity analysis for uncertainty in 
-phylogenetic trees topology.
+The `tree` method performs sensitivity analysis to estimate the influence of 
+phylogenetic uncertainty on parameter estimates.
 
 * Additional arguments:   
 __n.tree:__ Number of times to repeat the analysis with n different trees picked
