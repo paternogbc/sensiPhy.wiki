@@ -1,4 +1,8 @@
-## 1.Sampling uncertainty
+## Sensitivity analysis for sampling size:
+
+The `samp`method performs analyses of sensitivity to species sampling by 
+randomly removing species and detecting the effects on parameter estimates.
+
 Loading the package and data 
 ``` r
 set.seed(1234)
@@ -9,16 +13,11 @@ data(alien)
 data(primates) # see ?alien & ?primates for details about the data.
 ```
 
-## 1.1 Sensitivity analysis for sampling size:
-
-The `samp`method performs analyses of sensitivity to species sampling by 
-randomly removing species and detecting the effects on parameter estimates.
+### 1 samp_phylm: Phylogenetic Linear regression:
 
 * Additional arguments:   
 __breaks:__ A vector containing the percentages of species to remove  
 __n.sim:__ The number of times species are randomly deleted for each break  
-
-### 1.1.1 samp_phylm: Phylogenetic Linear regression:
 
 ``` r
 # run analysis:
@@ -50,7 +49,7 @@ sensi_plot(samp2, graphs = 2, param = "slope")
 `sensi_plot(samp2, graphs = 1)`  
 ![image](https://user-images.githubusercontent.com/9639481/28751949-7532a144-7514-11e7-80cc-7f79d11448c1.png)
 
-### 1.1.2 samp_physig: Phylogenetic signal (k or lambda):
+### 2 samp_physig: Phylogenetic signal (k or lambda):
 
 * Additional arguments:   
   __trait.col:__ The name of a column in the provided data frame with trait to
