@@ -27,8 +27,8 @@ where "xxx" can be one of the 5 sensiPhy methods (see Figure below):
 #### Additional functions  
  **Function** | Description  
 ----------- | ----------- | 
-match_dataphy | Match data and phylogeny based on model formula | 
-miss.phylo.d | Calculates the phylogenetic signal for missing data |
+[match_dataphy](https://github.com/paternogbc/sensiPhy/wiki/Combine-data-and-phylogeny) | Match data and phylogeny based on model formula | 
+[miss.phylo.d](https://github.com/paternogbc/sensiPhy/wiki/Phylogenetic-signal-for-missing-data) | Calculates the phylogenetic signal for missing data |
 
 *** 
 
