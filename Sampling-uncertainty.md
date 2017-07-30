@@ -13,7 +13,7 @@ data(alien)
 data(primates) # see ?alien & ?primates for details about the data.
 ```
 
-### 1 samp_phylm: Phylogenetic Linear regression:
+### 1. samp_phylm: Phylogenetic Linear regression:
 
 * Additional arguments:   
 __breaks:__ A vector containing the percentages of species to remove  
@@ -49,7 +49,7 @@ sensi_plot(samp2, graphs = 2, param = "slope")
 `sensi_plot(samp2, graphs = 1)`  
 ![image](https://user-images.githubusercontent.com/9639481/28751949-7532a144-7514-11e7-80cc-7f79d11448c1.png)
 
-### 2 samp_physig: Phylogenetic signal (k or lambda):
+### 2. samp_physig: Phylogenetic signal (k or lambda):
 
 * Additional arguments:   
   __trait.col:__ The name of a column in the provided data frame with trait to
