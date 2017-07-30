@@ -1,2 +1,2 @@
- [[Introduction to sensiPhy]] | [[Sampling uncertainty]] | [[Phylogenetic uncertainty]] | [[Data uncertainty]]
+ [[How to install]] | [[Introduction to sensiPhy]] | [[Phylogenetic uncertainty]] | [[Data uncertainty]]
  | [[Aditional functions]]
