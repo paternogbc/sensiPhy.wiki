@@ -1,8 +1,6 @@
-* [[Get started with sensiPhy]]
+* [[Online tutorial]]
   * [[How to install]]?
-  * [[Introduction to sensiPhy]]
-    * [[Combine data and phylogeny ]]
-  * [[Sampling uncertainty]]
+    * [[Sampling uncertainty]]
     * [[Influential species]]
     * [[Influential clades]]
     * [[Sample size]]
