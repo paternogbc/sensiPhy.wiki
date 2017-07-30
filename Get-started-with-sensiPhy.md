@@ -1,9 +1,9 @@
 The following links provide a quick tutorial to **sensiPhy** functions and their basic usage.
 
 **Table of content**  
-* [[Get started with sensiPhy]]
   * [[How to install]]?
   * [[Introduction to sensiPhy]]
+    * [[Combine data and phylogeny ]]
   * [[Sampling uncertainty]]
     * [[Influential species]]
     * [[Influential clades]]
@@ -11,5 +11,4 @@ The following links provide a quick tutorial to **sensiPhy** functions and their
   * [[Phylogenetic uncertainty]]
   * [[Data uncertainty]]
   * [[Interacting uncertainties]]
-  * [[Combine data and phylogeny ]]
 
