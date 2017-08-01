@@ -21,7 +21,7 @@ where "xxx" can be one of the 5 sensiPhy methods (see Figure below):
 
 **sensiPhy** workflow & functions
 
-![image](https://user-images.githubusercontent.com/9639481/28752952-354d11ce-752b-11e7-8ad9-20f96c57cdfe.png)
+![sensiphy_fig1 svg](https://user-images.githubusercontent.com/9639481/28815935-4ebfe8e2-76a3-11e7-8695-a1ab47726917.png)
 
 
 #### Additional functions  
