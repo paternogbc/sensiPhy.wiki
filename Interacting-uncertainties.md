@@ -57,3 +57,19 @@ sensi_plot(samp, graphs = 1)
 sensi_plot(samp, graphs = 2)
 ```
 ![image](https://user-images.githubusercontent.com/9639481/30011175-b59580e6-9178-11e7-8951-141b0f1d4e39.png)
+
+### 4. tree_intra_phylm(): `tree_clade` method for phylogenetic linear regression
+
+``` r
+# Load data:
+data(alien)
+# run PGLS accounting for intraspecific and phylogenetic variation:
+intra.tree <- tree_intra_phylm(gestaLen ~ adultMass, data = alien$data, phy = alien$phy,
+                               Vy = "SD_gesta", n.intra = 10, n.tree = 30, 
+                               y.transf = log, x.transf = log)
+# To check summary results:
+summary(intra.tree)
+# Visual diagnostics
+sensi_plot(intra.tree, uncer.type = "all") #or uncer.type = "tree", uncer.type = "intra"
+```
+![image](https://user-images.githubusercontent.com/9639481/30011247-2c02d63e-9179-11e7-9865-93ceee938f4c.png)
