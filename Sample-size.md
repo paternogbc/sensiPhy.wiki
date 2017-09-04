@@ -26,6 +26,7 @@ summary(samp)
 # Visual diagnostics
 sensi_plot(samp)
 sensi_plot(samp2)
+sensi_plot(samp3)
 
 # You can specify which graph and parameter ("slope" or "intercept") to print: 
 sensi_plot(samp2, graphs = 1)
