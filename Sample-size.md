@@ -31,7 +31,7 @@ sensi_plot(samp3)
 # You can specify which graph and parameter ("slope" or "intercept") to print: 
 sensi_plot(samp2, graphs = 1)
 sensi_plot(samp2, param = "intercept")
-sensi_plot(samp2, graphs = 2, param = "slope")
+sensi_plot(samp2, graphs = 2, param = "estimate")
 ```
 
 `sensi_plot(samp)`  
