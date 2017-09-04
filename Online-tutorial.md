@@ -1,5 +1,5 @@
 ## Introduction to sensiPhy  
-The __sensiPhy__ package provides simple functions to perform sensitivity analysis
+The __sensiPhy__ package provides simple functions to perform sensitivity analyses
 in phylogenetic comparative methods. It uses several simulation methods to 
 estimate the impact of different types of uncertainty on Phylogenetic comparative methods:  
 
