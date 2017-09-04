@@ -4,5 +4,39 @@ The 'sensiPhy' package can perform sensitivity analysis by interacting multiple 
 
 Both `intra` and `tree` methods can be used together with all other uncertainties to evaluate the interaction between two types of uncertainty at the same time. 
 
+## Examples:  
 ### 1 tree_influ_phylm(): `tree_influ` method for phylogenetic linear regression
 
+``` r
+library(sensiPhy)
+data(alien)
+# run analysis:
+tree_influ <- tree_influ_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy, 
+                               data = alien$data, n.tree = 5)
+# To check summary results:
+summary(tree_influ)
+# Visual diagnostics
+sensi_plot(tree_influ)
+sensi_plot(tree_influ, graphs = 1)
+sensi_plot(tree_influ, graphs = 2)
+```
+![image](https://user-images.githubusercontent.com/9639481/30011107-38dfa356-9178-11e7-933c-d51d3ad5e12b.png)
+
+### 2 tree_clade_phylm(): `tree_clade` method for phylogenetic linear regression
+
+``` r
+data(primates)
+# run analysis:
+clade_tree <- tree_clade_phylm(log(sexMaturity) ~ log(adultMass), 
+                               phy = primates$phy, data = primates$data, clade.col = "family",
+                               n.sim = 50, n.tree = 5)
+# To check summary results and most influential clades:
+summary(clade_tree)
+# Visual diagnostics for clade removal:
+sensi_plot(clade_tree)
+# Specify which clade removal to plot:
+sensi_plot(clade_tree)
+sensi_plot(clade_tree, "Cercopithecidae")
+sensi_plot(clade_tree, clade = "Cebidae")
+```
+![image](https://user-images.githubusercontent.com/9639481/30011059-da4035ae-9177-11e7-91a9-76b9cce642e5.png)
