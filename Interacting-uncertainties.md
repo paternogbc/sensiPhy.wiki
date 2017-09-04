@@ -42,7 +42,7 @@ sensi_plot(clade_tree, clade = "Cebidae")
 ```
 ![image](https://user-images.githubusercontent.com/9639481/30011059-da4035ae-9177-11e7-91a9-76b9cce642e5.png)
 
-### 3. tree_samp_phylm(): `tree_clade` method for phylogenetic linear regression
+### 3. tree_samp_phylm(): `tree_samp` method for phylogenetic linear regression
 
 ``` r
 # Load data:
@@ -59,7 +59,7 @@ sensi_plot(samp, graphs = 2)
 ```
 ![image](https://user-images.githubusercontent.com/9639481/30011175-b59580e6-9178-11e7-8951-141b0f1d4e39.png)
 
-### 4. tree_intra_phylm(): `tree_clade` method for phylogenetic linear regression
+### 4. tree_intra_phylm(): `tree_intra` method for phylogenetic linear regression
 
 ``` r
 # Load data:
