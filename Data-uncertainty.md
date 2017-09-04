@@ -36,7 +36,7 @@ sensi_plot(intra)
 ![image](https://user-images.githubusercontent.com/9639481/28753303-15b82742-7533-11e7-85e9-aec0c73d2833.png)
 
 
-### 2 tree_physig(): `intra` method for phylogenetic siganl
+### 2 tree_physig(): `intra` method for phylogenetic signal
 
 * Additional arguments:   
   __V__: Name of the column containing the standard deviation or the standard 
