@@ -5,7 +5,7 @@ The 'sensiPhy' package can perform sensitivity analysis by interacting multiple 
 Both `intra` and `tree` methods can be used together with all other uncertainties to evaluate the interaction between two types of uncertainty at the same time. 
 
 ## Examples:  
-### 1 tree_influ_phylm(): `tree_influ` method for phylogenetic linear regression
+### 1. tree_influ_phylm(): `tree_influ` method for phylogenetic linear regression
 
 ``` r
 library(sensiPhy)
@@ -22,7 +22,7 @@ sensi_plot(tree_influ, graphs = 2)
 ```
 ![image](https://user-images.githubusercontent.com/9639481/30011107-38dfa356-9178-11e7-933c-d51d3ad5e12b.png)
 
-### 2 tree_clade_phylm(): `tree_clade` method for phylogenetic linear regression
+### 2. tree_clade_phylm(): `tree_clade` method for phylogenetic linear regression
 
 ``` r
 data(primates)
@@ -40,3 +40,20 @@ sensi_plot(clade_tree, "Cercopithecidae")
 sensi_plot(clade_tree, clade = "Cebidae")
 ```
 ![image](https://user-images.githubusercontent.com/9639481/30011059-da4035ae-9177-11e7-91a9-76b9cce642e5.png)
+
+### 3. tree_samp_phylm(): `tree_clade` method for phylogenetic linear regression
+
+``` r
+# Load data:
+data(alien)
+# Run analysis:
+samp <- tree_samp_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy,
+                        data = alien$data, n.tree = 5, n.sim=30)
+summary(samp)
+head(samp$sensi.estimates)
+# Visual diagnostics
+sensi_plot(samp)
+sensi_plot(samp, graphs = 1)
+sensi_plot(samp, graphs = 2)
+```
+![image](https://user-images.githubusercontent.com/9639481/30011175-b59580e6-9178-11e7-8951-141b0f1d4e39.png)
