@@ -8,7 +8,6 @@ Both `intra` and `tree` methods can be used together with all other uncertaintie
 ### 1. tree_influ_phylm(): `tree_influ` method for phylogenetic linear regression
 
 ``` r
-library(sensiPhy)
 data(alien)
 # run analysis:
 tree_influ <- tree_influ_phylm(log(gestaLen) ~ log(adultMass), phy = alien$phy, 
