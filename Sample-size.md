@@ -3,16 +3,6 @@
 The `samp` method performs analyses of sensitivity to species sampling by 
 randomly removing species from the dataset and detecting the effects on parameter estimates.
 
-Loading the package and data 
-``` r
-set.seed(1234)
-library(sensiPhy)
-
-### Loading data:
-data(alien)
-data(primates) # see ?alien & ?primates for details about the data.
-```
-
 ### 1. samp_phylm: Phylogenetic Linear regression:
 
 * Additional arguments:   
