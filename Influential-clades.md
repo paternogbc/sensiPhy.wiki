@@ -5,7 +5,7 @@ specific clades on parameter estimates.
 
 ### 1. clade_phylm(): Phylogenetic linear regression
 
-* Arguments:   
+* Additional arguments:   
 __clade.col:__ The name of a column in the provided data frame with clades 
 specification (a character vector with clade names).  
 __n.species:__ Minimum number of species in the clade in order to include this
