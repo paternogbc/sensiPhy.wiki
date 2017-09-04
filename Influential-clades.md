@@ -10,7 +10,7 @@ __clade.col:__ The name of a column in the provided data frame with clades
 specification (a character vector with clade names).  
 __n.species:__ Minimum number of species in the clade in order to include this
 clade in the leave-one-out deletion analysis. Default is 5.    
-__n.sim:__ The number of repetition for the randomization test  
+__n.sim:__ The number of repetitions for the randomization test  
 
 
 ``` r
@@ -31,7 +31,7 @@ sensi_plot(clade, "Cebidae")
 `sensi_plot(clade, "Cebidae")`  
 ![image](https://user-images.githubusercontent.com/9639481/28753200-8fa6596e-7530-11e7-91d6-8a33ec428a70.png)
 
-### 2. clade_physig(): Phylogenetic siganl
+### 2. clade_physig(): Phylogenetic signal
 
 ``` r
 # Logtransform data
