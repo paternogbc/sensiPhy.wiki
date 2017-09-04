@@ -35,7 +35,6 @@ summary(clade_tree)
 # Visual diagnostics for clade removal:
 sensi_plot(clade_tree)
 # Specify which clade removal to plot:
-sensi_plot(clade_tree)
 sensi_plot(clade_tree, "Cercopithecidae")
 sensi_plot(clade_tree, clade = "Cebidae")
 ```
