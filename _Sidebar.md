@@ -8,6 +8,9 @@
   * [[Phylogenetic uncertainty]]
   * [[Data uncertainty]]
   * [[Interacting uncertainties]]
+* Additional functions
+  * [[Combine data and phylogeny]]
+  * [[Phylogenetic signal for missing data]]
 * [[How to support sensiPhy]]?
 * [[How to cite]]?
   
