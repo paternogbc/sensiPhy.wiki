@@ -5,9 +5,6 @@ and that observations with missing values are removed.
 
 ``` r
 library(sensiPhy)
-#> Loading required package: ape
-#> Loading required package: phylolm
-#> Loading required package: ggplot2
 # Load data:
 data(alien)
 # Match data and phy based on model formula:
