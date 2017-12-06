@@ -69,6 +69,7 @@ sensi_plot(clade_cont,graph="all")
 # Plot only one clade and one parameter
 sensi_plot(clade_cont,clade="Cebidae",graph = "optpar")
 ```
+`sensi_plot(clade_cont,clade="Cebidae",graph = "optpar")`
 ![image](https://user-images.githubusercontent.com/6351295/33662622-b64edebc-da8c-11e7-88a8-641ff1e43e9e.png)
 
 
@@ -94,7 +95,9 @@ summary(clade_disc)
 # Visual diagnostics
 sensi_plot(clade_disc)
 ```
-![image](https://user-images.githubusercontent.com/6351295/33662738-426ab970-da8d-11e7-9bed-1ccfe9acf190.png)
+`sensi_plot(clade_disc)`
+![image](https://user-images.githubusercontent.com/6351295/33662821-966156b0-da8d-11e7-8132-58225eca1221.png)
+
 
 
 Different character models from `fitDiscrete` can be fit by changing the `model` argument.
