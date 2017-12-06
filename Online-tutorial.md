@@ -12,7 +12,9 @@ estimate the impact of different types of uncertainty on Phylogenetic comparativ
 sensiPhy functions use a common syntax that combines the type of uncertainty and the type of analysis:  
 * *xxx_phylm* (for linear regressions) 
 * *xxx_phyglm* (for logistic regressions)
-* *xxx_physig* (for phylogenetic signal) 
+* *xxx_physig* (for phylogenetic signal)
+* *xxx_continuous* (for continuous trait evolution)
+* *xxx_discrete* (for discrete trait evolution)
 
 where "xxx" can be one of the 5 sensiPhy methods (see Figure below):   
  * **Species sampling uncertainty:** `influ`; `clade`; `samp`;  
@@ -29,6 +31,7 @@ where "xxx" can be one of the 5 sensiPhy methods (see Figure below):
 ----------- | ----------- | 
 [match_dataphy](https://github.com/paternogbc/sensiPhy/wiki/Combine-data-and-phylogeny) | Match data and phylogeny based on model formula | 
 [miss.phylo.d](https://github.com/paternogbc/sensiPhy/wiki/Phylogenetic-signal-for-missing-data) | Calculates the phylogenetic signal for missing data |
+[tree.bd](https://github.com/paternogbc/sensiPhy/wiki/Diversification-rate) | Tree diversification and speciation with phylogenetic uncertainty |
 
 *** 
 
