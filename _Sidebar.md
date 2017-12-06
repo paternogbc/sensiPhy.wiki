@@ -8,7 +8,7 @@
   * [[Phylogenetic uncertainty]]
   * [[Data uncertainty]]
   * [[Interacting uncertainties]]
-  * Additional functions
+  * [[Additional functions]]
     * [[Combine data and phylogeny]]
     * [[Phylogenetic signal for missing data]]
     * [[Diversification rate]]
