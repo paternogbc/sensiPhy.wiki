@@ -57,17 +57,20 @@ sensi_plot(clade, "Sciuridae")
 # Load data:
 data("primates")
 # Model trait evolution accounting for influential clades
-clade_cont <- clade_continuous(data=primates$data, phy = primates$phy[[1]], model="OU",
-trait.col = "adultMass", clade.col="family", n.sim=30, n.species=10, n.cores = 2, track=TRUE)
+clade_cont <- clade_continuous(data=primates$data, phy = primates$phy[[1]], 
+model="OU", trait.col = "adultMass", clade.col="family", n.sim=30, n.species=10, 
+n.cores = 2, track=TRUE)
 
 # Check summary statistics for the transitions rates, aic-values and (if applicable) optimisation parameter
 summary(clade_cont)
 
 # Visual diagnostics
 sensi_plot(clade_cont,graph="all")
+# Plot only one clade and one parameter
+sensi_plot(clade_cont,clade="Cebidae",graph = "optpar")
 ```
+![image](https://user-images.githubusercontent.com/6351295/33662622-b64edebc-da8c-11e7-88a8-641ff1e43e9e.png)
 
-`sensi_plot(clade_cont,clade="Cercopithecidae",graph = "sigsq")`
 
 
 Different evolutionary models from `fitContinuous` can be used: `BM`,`OU`,
@@ -81,8 +84,9 @@ data("primates")
 # Create a binary trait factor 
 primates$data$adultMass_binary<-ifelse(primates$data$adultMass > 7350, "big", "small")
 # Model trait evolution accounting for influential clades
-clade_disc<-clade_discrete(data=primates$data,phy = primates$phy[[1]],model="SYM",
-trait.col = "adultMass_binary",clade.col="family",nsim=30,n.species=10,n.cores = 2)
+clade_disc<-clade_discrete(data=primates$data, phy = primates$phy[[1]],
+model="SYM", trait.col = "adultMass_binary", clade.col="family",
+nsim=30, n.species=10, n.cores = 2)
 
 # Check summary statistics:
 summary(clade_disc)
@@ -90,8 +94,8 @@ summary(clade_disc)
 # Visual diagnostics
 sensi_plot(clade_disc)
 ```
+![image](https://user-images.githubusercontent.com/6351295/33662738-426ab970-da8d-11e7-9bed-1ccfe9acf190.png)
 
-`sensi_plot(clade_disc, clade = "Cebidae", graph = "q12")`
 
 Different character models from `fitDiscrete` can be fit by changing the `model` argument.
 These include `ER` (equal-rates), `SYM` (symmetric), `ARD` (all-rates-different) 
