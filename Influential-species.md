@@ -67,7 +67,8 @@ names(adultMass)<-rownames(primates$data)
 # Model trait evolution accounting for influential species
 influ_cont<-influ_continuous(data = adultMass,phy = primates$phy[[1]],
 model = "OU",cutoff = 2,n.cores = 2,track = TRUE)
-# Print summary statistics for the transitions rates, aic-values and (if applicable) optimisation parameter
+# Print summary statistics for the transitions rates, aic-values and (if applicable) 
+# optimisation parameter
 summary(influ_cont)
 # Visual diagnostics
 sensi_plot(influ_cont)
@@ -101,7 +102,8 @@ model = "SYM", transform = "none", cutoff = 2, n.cores = 2, track = TRUE)
 # (if applicable) optimisation parameter
 summary(influ_binary)
 
-# Visual diagnostics - in symmetrical model q12 and q21 are, as expected, exactly the same 
+# Visual diagnostics - in symmetrical model q12 and q21 are, as expected, 
+# exactly the same 
 sensi_plot(influ_binary)
 ```
 `sensi_plot(influ_binary)`
