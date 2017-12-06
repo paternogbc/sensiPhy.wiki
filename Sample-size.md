@@ -79,11 +79,15 @@ adultMass<-primates$data$adultMass
 names(adultMass)<-rownames(primates$data)
 samp_cont<-samp_continuous(data = adultMass,phy = primates$phy[[1]],
 model = "OU",n.sim=25,breaks=seq(.05,.2,.05),n.cores = 2, track = TRUE)
-# Print summary statistics for the transitions rates, aic-values and (if applicable) optimisation parameter
+# Print summary statistics for the transitions rates, aic-values and (if applicable) 
+# optimisation parameter
 summary(samp_cont)
 # Visual diagnostics
 sensi_plot(samp_cont)
 ```
+`sensi_plot(samp_cont)`
+![image](https://user-images.githubusercontent.com/6351295/33663133-043c15e8-da8f-11e7-9d39-f0125fdab2db.png)
+
 
 #### Discrete characters
 ``` r
@@ -97,9 +101,14 @@ names(adultMass_binary)<-rownames(primates$data)
 
 # Model trait evolution
 samp_binary<-samp_discrete(data = adultMass_binary,phy = primates$phy[[1]],
-n.sim=25,breaks=seq(.1,.3,.1),model = "SYM",transform = "none",n.cores = 2,track = TRUE)
-# Print summary statistics for the transitions rates, aic-values and (if applicable) optimisation parameter
+n.sim=25, breaks=seq(.1,.3,.1), model = "SYM", transform = "none",
+n.cores = 2,track = TRUE)
+# Print summary statistics for the transitions rates, aic-values and (if applicable) 
+# optimisation parameter
 summary(samp_binary)
 # Visual diagnostics
 sensi_plot(samp_binary)
 ```
+`sensi_plot(samp_binary)`
+
+![image](https://user-images.githubusercontent.com/6351295/33663312-b6b310aa-da8f-11e7-869e-7cec99088d8b.png)
