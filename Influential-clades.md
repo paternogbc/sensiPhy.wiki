@@ -49,3 +49,51 @@ sensi_plot(clade, "Sciuridae")
 
 `sensi_plot(clade, "Sciuridae")`
 ![image](https://user-images.githubusercontent.com/9639481/28753254-239e8b5e-7532-11e7-8202-64dc9f2f1eab.png)
+
+
+### 3. clade_continuous() and clade_discrete: Trait Evolution Continous and Discrete Characters
+#### Continuous characters
+``` r
+# Load data:
+data("primates")
+# Model trait evolution accounting for influential clades
+clade_cont <- clade_continuous(data=primates$data, phy = primates$phy[[1]], model="OU",
+trait.col = "adultMass", clade.col="family", n.sim=30, n.species=10, n.cores = 2, track=TRUE)
+
+# Check summary statistics for the transitions rates, aic-values and (if applicable) optimisation parameter
+summary(clade_cont)
+
+# Visual diagnostics
+sensi_plot(clade_cont,graph="all")
+```
+
+`sensi_plot(clade_cont,clade="Cercopithecidae",graph = "sigsq")`
+
+
+Different evolutionary models from `fitContinuous` can be used: `BM`,`OU`,
+`EB`, `trend`, `lambda`, `kappa`, `delta` and `drift`.
+
+#### Discrete characters
+``` r
+# Load data:
+data("primates")
+
+# Create a binary trait factor 
+primates$data$adultMass_binary<-ifelse(primates$data$adultMass > 7350, "big", "small")
+# Model trait evolution accounting for influential clades
+clade_disc<-clade_discrete(data=primates$data,phy = primates$phy[[1]],model="SYM",
+trait.col = "adultMass_binary",clade.col="family",nsim=30,n.species=10,n.cores = 2)
+
+# Check summary statistics:
+summary(clade_disc)
+
+# Visual diagnostics
+sensi_plot(clade_disc)
+```
+
+`sensi_plot(clade_disc, clade = "Cebidae", graph = "q12")`
+
+Different character models from `fitDiscrete` can be fit by changing the `model` argument.
+These include `ER` (equal-rates), `SYM` (symmetric), `ARD` (all-rates-different) 
+and `meristic` (stepwise fashion). Similarly, all transformations to the phylogenetic tree 
+from `fitDiscrete` can be used: `none`, `EB`, `lambda`, `kappa` and `delta`.

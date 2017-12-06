@@ -68,3 +68,38 @@ sensi_plot(samp, graphs = 1)
 `sensi_plot(samp)`  
 ![image](https://user-images.githubusercontent.com/9639481/28752002-57349494-7515-11e7-8e75-c080d2f5f003.png)
 
+### 3. samp_continuous() and samp_discrete: Trait Evolution Continous and Discrete Characters
+#### Continuous characters
+``` r
+# Load data:
+data("primates")
+
+# Model trait evolution
+adultMass<-primates$data$adultMass
+names(adultMass)<-rownames(primates$data)
+samp_cont<-samp_continuous(data = adultMass,phy = primates$phy[[1]],
+model = "OU",n.sim=25,breaks=seq(.05,.2,.05),n.cores = 2, track = TRUE)
+# Print summary statistics for the transitions rates, aic-values and (if applicable) optimisation parameter
+summary(samp_cont)
+# Visual diagnostics
+sensi_plot(samp_cont)
+```
+
+#### Discrete characters
+``` r
+# Load data:
+data("primates")
+
+# Create a binary trait factor 
+adultMass_binary<-ifelse(primates$data$adultMass > 7350, "big", "small")
+adultMass_binary<-as.factor(as.factor(adultMass_binary))
+names(adultMass_binary)<-rownames(primates$data)
+
+# Model trait evolution
+samp_binary<-samp_discrete(data = adultMass_binary,phy = primates$phy[[1]],
+n.sim=25,breaks=seq(.1,.3,.1),model = "SYM",transform = "none",n.cores = 2,track = TRUE)
+# Print summary statistics for the transitions rates, aic-values and (if applicable) optimisation parameter
+summary(samp_binary)
+# Visual diagnostics
+sensi_plot(samp_binary)
+```

@@ -7,13 +7,8 @@ Missingness is recoded into a binary variable (1 = missing, 0 = non missing).
 ## Example:
 ``` r
 library(sensiPhy)
-#> Loading required package: ape
-#> Loading required package: phylolm
-#> Loading required package: ggplot2
 # Load caper:
 library(caper)
-#> Loading required package: MASS
-#> Loading required package: mvtnorm
 # Load data
 data(alien)
 knitr::kable(head(alien.data))

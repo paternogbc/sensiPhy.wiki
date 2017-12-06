@@ -41,3 +41,52 @@ sensi_plot(tree, graphs = 2)
 
 `sensi_plot(tree)`  
 ![image](https://user-images.githubusercontent.com/9639481/28753310-3a721a20-7533-11e7-92ac-7fe90bece9e6.png)
+
+### 3. tree_continuous() and tree_discrete: tree` method for trait evolution of continous and discrete characters
+#### Continuous characters
+
+``` r
+# Load data:
+data("primates")
+# Model trait evolution accounting for phylogenetic uncertainty
+adultMass<-primates$data$adultMass
+names(adultMass)<-rownames(primates$data)
+tree_cont<-tree_continuous(data = adultMass,phy = primates$phy,
+model = "OU",n.tree=30,n.cores = 2,track = TRUE)
+# Print summary statistics for the transitions rates, aic-values and (if applicable) optimisation parameter
+summary(tree_cont)
+## Visual diagnostics
+sensi_plot(tree_cont,graphs="sigsq")
+sensi_plot(tree_cont,graphs="optpar")
+```
+
+`sensi_plot(tree_cont)`
+
+#### Discrete characters
+``` r
+# Load data:
+data("primates")
+# Create a binary trait factor 
+adultMass_binary<-ifelse(primates$data$adultMass > 7350, "big", "small")
+adultMass_binary<-as.factor(as.factor(adultMass_binary))
+names(adultMass_binary)<-rownames(primates$data)
+# Model trait evolution accounting for phylogenetic uncertainty
+tree_binary<-tree_discrete(data = adultMass_binary,phy = primates$phy,
+model = "ARD",transform = "none",n.tree = 30,n.cores = 2,track = TRUE)
+# Print summary statistics for the transitions rates, aic-values and (if applicable) optimisation parameter
+summary(tree_binary)
+## Visual diagnostics
+sensi_plot(tree_binary,graphs="q12")
+sensi_plot(tree_binary,graphs="q21")
+```
+
+`sensi_plot(tree_binary)`
+
+``` r
+# Use a different evolutionary model or transformation (e.g. Pagel's lambda)
+tree_binary_lambda<-tree_discrete(data = adultMass_binary,phy = primates$phy,
+model = "SYM",transform = "lambda",n.tree = 30,n.cores = 2,track = TRUE)
+summary(tree_binary_lambda)
+```
+
+`sensi_plot(tree_binary_lambda)`

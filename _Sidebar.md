@@ -11,6 +11,7 @@
   * Additional functions
     * [[Combine data and phylogeny]]
     * [[Phylogenetic signal for missing data]]
+    * [[Diversification rate]]
 * [[How to support sensiPhy]]?
 * [[How to cite]]?
   

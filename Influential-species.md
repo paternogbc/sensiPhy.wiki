@@ -54,3 +54,52 @@ sensi_plot(influ2, graphs = 1)
 
 `sensi_plot(influ, graphs = 1)`  
 ![image](https://user-images.githubusercontent.com/9639481/28753233-8f305f60-7531-11e7-9bf4-5cceee509fff.png)
+
+
+### 3. influ_continuous() and influ_discrete: Trait Evolution Continous and Discrete Characters
+#### Continuous characters
+``` r
+# Load data:
+data("primates")
+# Model trait evolution accounting for influential species
+adultMass<-primates$data$adultMass
+names(adultMass)<-rownames(primates$data)
+influ_cont<-influ_continuous(data = adultMass,phy = primates$phy[[1]],
+model = "OU",cutoff = 2,n.cores = 2,track = TRUE)
+# Print summary statistics for the transitions rates, aic-values and (if applicable) optimisation parameter
+summary(influ_cont)
+# Visual diagnostics
+sensi_plot(influ_cont)
+```
+
+`sensi_plot(influ_cont,graphs="sigsq")`
+
+Different evolutionary models from `fitContinuous` can be used: `BM`,`OU`,
+`EB`, `trend`, `lambda`, `kappa`, `delta` and `drift`.
+
+#### Discrete characters
+
+``` r
+# Load data:
+data("primates")
+
+# Create a binary trait factor 
+adultMass_binary<-ifelse(primates$data$adultMass > 7350, "big", "small")
+adultMass_binary<-as.factor(as.factor(adultMass_binary))
+names(adultMass_binary)<-rownames(primates$data)
+
+# Model trait evolution accounting for influential species - symmetric model
+influ_binary <- influ_discrete(data = adultMass_binary, phy = primates$phy[[1]],
+model = "SYM", transform = "none", cutoff = 2, n.cores = 2, track = TRUE)
+
+# Print summary statistics for the transition rates, aic-values and (if applicable) optimisation parameter
+summary(influ_binary)
+
+# Visual diagnostics - in symmetrical model q12 and q21 are, as expected, exactly the same 
+sensi_plot(influ_binary)
+```
+
+Different character models from `fitDiscrete` can be fit by changing the `model` argument.
+These include `ER` (equal-rates), `SYM` (symmetric), `ARD` (all-rates-different) 
+and `meristic` (stepwise fashion). Similarly, all transformations to the phylogenetic tree 
+from `fitDiscrete` can be used: `none`, `EB`, `lambda`, `kappa` and `delta`.
