@@ -1,7 +1,7 @@
 ## Background
 The funcion `tree_bd`estimates diversification and speciation rates evaluating uncertainty in tree topology.
-It estimates net diversification rate using \code{\link[geiger]{bd.ms}} (Magallon and Sanderson (2000) method) 
-or speciation rate using \code{\link[geiger]{bd.km}} (Kendall-Moran method) for `n` trees, randomly picked from a `multiPhylo` file.
+It estimates net diversification rate using `geiger::bd.ms` Magallon and Sanderson (2000) method
+or speciation rate using `geiger::bd.km` Kendall-Moran method for `n` trees, randomly picked from a `multiPhylo` file.
 
 
 ## Examples:
