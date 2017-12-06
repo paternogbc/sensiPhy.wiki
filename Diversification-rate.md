@@ -17,7 +17,6 @@ knitr::kable(summary(fit.ms))
 # Plot data
 sensi_plot(fit.ms)
 ```
-![image](https://user-images.githubusercontent.com/6351295/33658219-2ea70e86-da7c-11e7-98d3-39a519933003.png)
 
 ### 2. To estimate speciation rate Kendall-Moran method
 ``` r
