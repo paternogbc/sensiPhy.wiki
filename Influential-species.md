@@ -72,7 +72,7 @@ summary(influ_cont)
 # Visual diagnostics
 sensi_plot(influ_cont)
 ```
-![image](https://user-images.githubusercontent.com/6351295/33661939-40c341ee-da8a-11e7-9082-15f9edeeaee2.png)
+![image](https://user-images.githubusercontent.com/6351295/33662194-3d7d8fb6-da8b-11e7-9c03-3ea4fc160de4.png)
 
 `# Plot only one graph:
 sensi_plot(influ_cont,graphs="sigsq")`
