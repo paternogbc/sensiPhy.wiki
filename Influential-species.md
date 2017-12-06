@@ -64,6 +64,7 @@ data("primates")
 # Model trait evolution accounting for influential species
 adultMass<-primates$data$adultMass
 names(adultMass)<-rownames(primates$data)
+# Model trait evolution accounting for influential species
 influ_cont<-influ_continuous(data = adultMass,phy = primates$phy[[1]],
 model = "OU",cutoff = 2,n.cores = 2,track = TRUE)
 # Print summary statistics for the transitions rates, aic-values and (if applicable) optimisation parameter
@@ -71,8 +72,11 @@ summary(influ_cont)
 # Visual diagnostics
 sensi_plot(influ_cont)
 ```
+![image](https://user-images.githubusercontent.com/6351295/33661939-40c341ee-da8a-11e7-9082-15f9edeeaee2.png)
 
-`sensi_plot(influ_cont,graphs="sigsq")`
+`# Plot only one graph:
+sensi_plot(influ_cont,graphs="sigsq")`
+
 
 Different evolutionary models from `fitContinuous` can be used: `BM`,`OU`,
 `EB`, `trend`, `lambda`, `kappa`, `delta` and `drift`.
@@ -98,6 +102,7 @@ summary(influ_binary)
 # Visual diagnostics - in symmetrical model q12 and q21 are, as expected, exactly the same 
 sensi_plot(influ_binary)
 ```
+![image](https://user-images.githubusercontent.com/6351295/33662104-eec09c42-da8a-11e7-9c28-f1cf8a34aeb9.png)
 
 Different character models from `fitDiscrete` can be fit by changing the `model` argument.
 These include `ER` (equal-rates), `SYM` (symmetric), `ARD` (all-rates-different) 
