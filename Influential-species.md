@@ -72,6 +72,7 @@ summary(influ_cont)
 # Visual diagnostics
 sensi_plot(influ_cont)
 ```
+`sensi_plot(influ_cont)`
 ![image](https://user-images.githubusercontent.com/6351295/33662194-3d7d8fb6-da8b-11e7-9c03-3ea4fc160de4.png)
 
 `# Plot only one graph:
@@ -96,12 +97,14 @@ names(adultMass_binary)<-rownames(primates$data)
 influ_binary <- influ_discrete(data = adultMass_binary, phy = primates$phy[[1]],
 model = "SYM", transform = "none", cutoff = 2, n.cores = 2, track = TRUE)
 
-# Print summary statistics for the transition rates, aic-values and (if applicable) optimisation parameter
+# Print summary statistics for the transition rates, aic-values and 
+# (if applicable) optimisation parameter
 summary(influ_binary)
 
 # Visual diagnostics - in symmetrical model q12 and q21 are, as expected, exactly the same 
 sensi_plot(influ_binary)
 ```
+`sensi_plot(influ_binary)`
 ![image](https://user-images.githubusercontent.com/6351295/33662104-eec09c42-da8a-11e7-9c28-f1cf8a34aeb9.png)
 
 Different character models from `fitDiscrete` can be fit by changing the `model` argument.
