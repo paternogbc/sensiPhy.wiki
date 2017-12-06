@@ -1,2 +1,2 @@
 [[Home]] | [[Online tutorial]] | [[Sampling uncertainty]]  | [[Phylogenetic uncertainty]]  | [[Data uncertainty]]  | 
-[[Interacting uncertainties]]  
+[[Interacting uncertainties]]  | [[Additional functions]]
