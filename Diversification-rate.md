@@ -13,10 +13,12 @@ data("primates")
 # Run analysis
 fit.ms <- tree_bd(phy = primates.phy, n.tree = 30, method = "ms")
 # Check results
-knitr::kable(summary(fit.ms))
+summary(fit.ms)
 # Plot data
 sensi_plot(fit.ms)
 ```
+`sensi_plot(fit.ms)`
+![image](https://user-images.githubusercontent.com/6351295/33665052-e20e4980-da95-11e7-8982-05efc90f932c.png)
 
 ### 2. To estimate speciation rate Kendall-Moran method
 ``` r
@@ -25,9 +27,10 @@ data("primates")
 # Run analysis
 fit.km <- tree_bd(phy = primates.phy, n.tree = 30, method = "km")
 # Check results
-knitr::kable(summary(fit.km))
+summary(fit.km)
 # Plot data
 sensi_plot(fit.km)
 ```
-
+`sensi_plot(fit.km)`
+![image](https://user-images.githubusercontent.com/6351295/33665086-0558dcc0-da96-11e7-881f-0b7fe11ad6f0.png)
 
