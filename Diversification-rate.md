@@ -18,7 +18,7 @@ summary(fit.ms)
 sensi_plot(fit.ms)
 ```
 `sensi_plot(fit.ms)`
-![image](https://user-images.githubusercontent.com/6351295/33665052-e20e4980-da95-11e7-8982-05efc90f932c.png)
+![image](https://user-images.githubusercontent.com/6351295/33665115-1ae9d080-da96-11e7-908d-744af202eb94.png)
 
 ### 2. To estimate speciation rate Kendall-Moran method
 ``` r
