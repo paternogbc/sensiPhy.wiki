@@ -42,7 +42,7 @@ sensi_plot(tree, graphs = 2)
 `sensi_plot(tree)`  
 ![image](https://user-images.githubusercontent.com/9639481/28753310-3a721a20-7533-11e7-92ac-7fe90bece9e6.png)
 
-### 3. tree_continuous() and tree_discrete: tree` method for trait evolution of continous and discrete characters
+### 3. tree_continuous() and tree_discrete: `tree` method for trait evolution of continous and discrete characters
 #### Continuous characters
 
 ``` r
