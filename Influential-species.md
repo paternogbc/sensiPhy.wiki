@@ -80,7 +80,7 @@ sensi_plot(influ_cont)
 sensi_plot(influ_cont,graphs="sigsq")`
 
 
-Different evolutionary models from `fitContinuous` can be used: `BM`,`OU`,
+Red vertical lines represent the mean value across all single-species deletions, blue lines represent the median. Different evolutionary models from `fitContinuous` can be used: `BM`,`OU`,
 `EB`, `trend`, `lambda`, `kappa`, `delta` and `drift`.
 
 #### Discrete characters
