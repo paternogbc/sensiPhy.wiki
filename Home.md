@@ -1,5 +1,4 @@
-![image](https://user-images.githubusercontent.com/9639481/28754958-78894fbe-7550-11e7-8acf-d4c263f66f0f.png)
-
+![Imgur](https://i.imgur.com/BmDLe0Cm.jpg)
 ### R package for sensitivity analysis in phylogenetic comparative methods.
 
 ---
