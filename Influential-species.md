@@ -56,7 +56,7 @@ sensi_plot(influ2, graphs = 1)
 ![image](https://user-images.githubusercontent.com/9639481/28753233-8f305f60-7531-11e7-9bf4-5cceee509fff.png)
 
 
-### 3. influ_continuous() and influ_discrete: Trait Evolution Continous and Discrete Characters
+### 3. influ_continuous() and influ_discrete: Trait Evolution Continuous and Discrete Characters
 #### Continuous characters
 ``` r
 # Load data:
