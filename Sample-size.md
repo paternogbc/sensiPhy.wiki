@@ -100,9 +100,10 @@ adultMass_binary<-as.factor(as.factor(adultMass_binary))
 names(adultMass_binary)<-rownames(primates$data)
 
 # Model trait evolution
-samp_binary<-samp_discrete(data = adultMass_binary,phy = primates$phy[[1]],
-n.sim=25, breaks=seq(.1,.3,.1), model = "SYM", transform = "none",
-n.cores = 2,track = TRUE)
+samp_binary <- samp_discrete(data = adultMass_binary,phy = primates$phy[[1]], n.sim=25,
+    breaks = seq(.1,.3,.1),model = "ARD", transform = "lambda", n.cores = 2,
+    track = TRUE)
+
 # Print summary statistics for the transitions rates, aic-values and (if applicable) 
 # optimisation parameter
 summary(samp_binary)
@@ -111,4 +112,4 @@ sensi_plot(samp_binary)
 ```
 `sensi_plot(samp_binary)`
 
-![image](https://user-images.githubusercontent.com/6351295/33663312-b6b310aa-da8f-11e7-869e-7cec99088d8b.png)
+![image](https://user-images.githubusercontent.com/9639481/33976217-77d8ea68-e0e7-11e7-98f2-2f5731908902.png)
