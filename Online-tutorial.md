@@ -23,7 +23,7 @@ where "xxx" can be one of the 5 sensiPhy methods (see Figure below):
 
 **sensiPhy** workflow & functions
 
-![image](https://user-images.githubusercontent.com/6351295/33759666-6ffdf1e6-dc03-11e7-8737-0665069aee4c.png)
+![figure 1](https://user-images.githubusercontent.com/9639481/33969747-261ccaec-e0c3-11e7-828f-9131e1463d22.png)
 
 
 #### Additional functions  
