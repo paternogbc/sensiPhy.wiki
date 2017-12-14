@@ -85,9 +85,10 @@ data("primates")
 # Create a binary trait factor 
 primates$data$adultMass_binary<-ifelse(primates$data$adultMass > 7350, "big", "small")
 # Model trait evolution accounting for influential clades
-clade_disc<-clade_discrete(data=primates$data, phy = primates$phy[[1]],
-model="SYM", trait.col = "adultMass_binary", clade.col="family",
-nsim=30, n.species=10, n.cores = 2)
+clade_disc <- clade_discrete(data=primates$data,phy = primates$phy[[1]],
+                             model="ARD",transform="kappa",
+                             trait.col = "adultMass_binary",clade.col="family",n.sim = 30,
+                             n.species=8,n.cores = 2)
 
 # Check summary statistics:
 summary(clade_disc)
@@ -96,9 +97,7 @@ summary(clade_disc)
 sensi_plot(clade_disc)
 ```
 `sensi_plot(clade_disc)`
-![image](https://user-images.githubusercontent.com/6351295/33662821-966156b0-da8d-11e7-8132-58225eca1221.png)
-
-
+![image](https://user-images.githubusercontent.com/9639481/33976973-8bb70af6-e0ec-11e7-925c-0485175324cc.png)
 
 Different character models from `fitDiscrete` can be fit by changing the `model` argument.
 These include `ER` (equal-rates), `SYM` (symmetric), `ARD` (all-rates-different) 
