@@ -1,3 +1,12 @@
+Using sensiPhy with other software
+
+sensiPhy leverage comparative methods implemented in specific R packages:
+1. `phylolm` for pgls regressions
+2. `phytools` for phylogenetic signal estimates
+3. `geiger` for macroevolutionary models (continuous and discrete trait evolution)
+ 
+Nonetheless, users can use sensiPhy to perform sensitivity analysis when performing analysis with different packages. For this, users need to set arguments that mirror their specific parameters. For example, to get comparable results one needs to use the same evolutionary model in pgls (e.g “lambda”, “BM”, etc), or the same metric for phylogenetic signal tests (K or lambda). See below for some examples:
+
 ``` r
 # 1. PGLS regression ----
 ### prepare dataset for caper pgls:
@@ -19,22 +28,41 @@ comp.dat <- comparative.data(data = alien.data, phy = alien.phy[[1]],
 print(comp.dat)
 
 ### Run PGLS analysis (full model)
-# using caper
-fit.caper <- pgls(log(gestaLen)~ log(adultMass), comp.dat, lambda="ML")
-coef(fit.caper)
+# using caper (lambda)
+fit.caper.lam <- pgls(log(gestaLen)~ log(adultMass), comp.dat, lambda="ML")
+coef(fit.caper.lam)
 
-# using phylolm:
-fit.3 <- phylolm(log(gestaLen)~ log(adultMass), comp.dat$data, comp.dat$phy, model = "lambda")
-coef(fit.3)
+# using caper (delta)
+fit.caper.del <- pgls(log(gestaLen)~ log(adultMass), comp.dat, delta="ML")
+coef(fit.caper.del)
+
+# using phylolm (lambda)
+fit.phylo.lam <- phylolm(log(gestaLen)~ log(adultMass), comp.dat$data, comp.dat$phy,
+                 model = "lambda")
+coef(fit.phylo.lam)
+
+# using phylolm (del)
+fit.phylo.del <- phylolm(log(gestaLen)~ log(adultMass), comp.dat$data, comp.dat$phy,
+                         model = "delta")
+coef(fit.phylo.del)
 
 ### run sensitivity analysis with sensiPhy (influential species):
 library(sensiPhy)
-# run analysis:
-influ <- influ_phylm(log(gestaLen) ~ log(adultMass), phy = comp.dat$phy, data = comp.dat$data)
+# run analysis (lambda):
+lam <- influ_phylm(log(gestaLen) ~ log(adultMass), phy = comp.dat$phy, 
+                     data = comp.dat$data, model = "lambda")
 # check full model estimates:
-influ$full.model.estimates
+lam$full.model.estimates
 # test for influential species:
-summary(influ)
+summary(lam)
+
+# run analysis (lambda):
+del <- influ_phylm(log(gestaLen) ~ log(adultMass), phy = comp.dat$phy, 
+                     data = comp.dat$data, model = "delta")
+# check full model estimates:
+del$full.model.estimates
+# test for influential species:
+summary(del)
 
 # 2. phylogenetic signal:-------------------------------------------------------
 library(picante)
@@ -44,9 +72,15 @@ library(phytools)
 # using picante
 phylosignal(log(comp.dat$data$adultMass), comp.dat$phy, reps = 1000)
 
-# using phytools:
-phytools::phylosig(x = log(comp.dat$data$adultMass), tree = comp.dat$phy, nsim = 1000,
+# using phytools (K):
+phytools::phylosig(x = log(comp.dat$data$adultMass), tree = comp.dat$phy, 
+                   nsim = 1000,
                    method = "K", test = T)
+
+# using phytools (lambda):
+phytools::phylosig(x = log(comp.dat$data$adultMass), tree = comp.dat$phy, 
+                   nsim = 1000,
+                   method = "lambda", test = T)
 
 ### run sensitivity analysis with sensiPhy (influential species):
 library(sensiPhy)
@@ -55,9 +89,18 @@ data(alien)
 # Logtransform data
 comp.dat$data$logMass <- log(comp.dat$data$adultMass) 
 # Run sensitivity analysis:
-influ <- influ_physig("logMass", data = comp.dat$data, phy = comp.dat$phy, method = "K")
+influ.k <- influ_physig("logMass", data = comp.dat$data, phy = comp.dat$phy, 
+                      method = "K")
 # check full model estimates:
-influ$full.data.estimates
+influ.k$full.data.estimates
+# check for influential species:
+summary(influ)
+
+# Run sensitivity analysis:
+influ.lam <- influ_physig("logMass", data = comp.dat$data, phy = comp.dat$phy, 
+                      method = "lambda")
+# check full model estimates:
+influ.lam$full.data.estimates
 # check for influential species:
 summary(influ)
 ```
