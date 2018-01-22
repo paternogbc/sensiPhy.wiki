@@ -11,7 +11,10 @@
   * [[Additional functions]]
     * [[Combine data and phylogeny]]
     * [[Phylogenetic signal for missing data]]
-    * [[Diversification rate]]
+    * [[Diversification rate]]  
+  * [[Useful information]]
+    * [[Using sensiPhy to analyse results from other packages]]
+    * [[How long does it take?]] 
 * [[How to support sensiPhy]]?
 * [[How to cite]]?
   
