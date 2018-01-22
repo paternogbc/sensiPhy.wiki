@@ -7,4 +7,8 @@
 * Caterina Penone
 * Gijsbert Werner 
 
+#### Contribute with sensiPhy 
+
+* Open an issue if you find any problem while using the package or if you detect bugs or typos in the documentation.
+* For additional information, visit [[How to support sensiPhy]]
 
