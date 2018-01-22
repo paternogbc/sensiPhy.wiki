@@ -13,7 +13,7 @@ Nonetheless, users can use sensiPhy to perform sensitivity analysis when perform
 library(caper)
 library(phytools)
 library(phylolm)
-
+library(sensiPhy)
 # selected variables from dataset:
 alien.data <- alien.data[c("gestaLen", "adultMass")]
 
@@ -65,8 +65,10 @@ del$full.model.estimates
 summary(del)
 
 # 2. phylogenetic signal:-------------------------------------------------------
+``` r
 library(picante)
 library(phytools)
+library(sensiPhy)
 
 ### Estimate phylogenetic signal:
 # using picante
@@ -94,7 +96,7 @@ influ.k <- influ_physig("logMass", data = comp.dat$data, phy = comp.dat$phy,
 # check full model estimates:
 influ.k$full.data.estimates
 # check for influential species:
-summary(influ)
+summary(influ.k)
 
 # Run sensitivity analysis:
 influ.lam <- influ_physig("logMass", data = comp.dat$data, phy = comp.dat$phy, 
@@ -102,5 +104,5 @@ influ.lam <- influ_physig("logMass", data = comp.dat$data, phy = comp.dat$phy,
 # check full model estimates:
 influ.lam$full.data.estimates
 # check for influential species:
-summary(influ)
+summary(influ.lam)
 ```
