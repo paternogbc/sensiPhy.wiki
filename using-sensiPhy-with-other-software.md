@@ -1,4 +1,4 @@
-Using sensiPhy with other software
+If you are using `caper`, `phytools` or `gls` to fit your full models, you can still use `sensiPhy` to test the sensitivity of those models to multiple types of uncertainty.
 
 sensiPhy leverage comparative methods implemented in specific R packages:
 1. `phylolm` for pgls regressions
