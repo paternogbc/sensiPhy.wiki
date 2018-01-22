@@ -50,4 +50,3 @@ The following links provide a quick tutorial to **sensiPhy** functions and their
 
   * [[How long does it take?]]
   * [[using sensiPhy with other software]]
-
