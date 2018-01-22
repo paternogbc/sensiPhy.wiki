@@ -51,7 +51,7 @@ library(sensiPhy)
 # run analysis (lambda):
 lam <- influ_phylm(log(gestaLen) ~ log(adultMass), phy = comp.dat$phy, 
                      data = comp.dat$data, model = "lambda")
-# check full model estimates:
+# check full model estimates and compare to initial estimates:
 lam$full.model.estimates
 # test for influential species:
 summary(lam)
@@ -59,7 +59,7 @@ summary(lam)
 # run analysis (lambda):
 del <- influ_phylm(log(gestaLen) ~ log(adultMass), phy = comp.dat$phy, 
                      data = comp.dat$data, model = "delta")
-# check full model estimates:
+# check full model estimates and compare to initial estimates:
 del$full.model.estimates
 # test for influential species:
 summary(del)
@@ -93,7 +93,7 @@ comp.dat$data$logMass <- log(comp.dat$data$adultMass)
 # Run sensitivity analysis:
 influ.k <- influ_physig("logMass", data = comp.dat$data, phy = comp.dat$phy, 
                       method = "K")
-# check full model estimates:
+# check full model estimates and compare to initial estimates:
 influ.k$full.data.estimates
 # check for influential species:
 summary(influ.k)
@@ -101,7 +101,7 @@ summary(influ.k)
 # Run sensitivity analysis:
 influ.lam <- influ_physig("logMass", data = comp.dat$data, phy = comp.dat$phy, 
                       method = "lambda")
-# check full model estimates:
+# check full model estimates and compare to initial estimates:
 influ.lam$full.data.estimates
 # check for influential species:
 summary(influ.lam)
