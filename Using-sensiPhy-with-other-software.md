@@ -5,7 +5,7 @@ sensiPhy leverage comparative methods implemented in specific R packages:
 2. `phytools` for phylogenetic signal estimates
 3. `geiger` for macroevolutionary models (continuous and discrete trait evolution)
  
-Nonetheless, users can use sensiPhy to perform sensitivity analysis when performing analysis with different packages. For this, users need to set arguments that mirror their specific parameters. For example, to get comparable results one needs to use the same evolutionary model in pgls (e.g “lambda”, “BM”, etc), or the same metric for phylogenetic signal tests (K or lambda). See below for some examples:
+Nonetheless, users can use sensiPhy to perform sensitivity analysis when using different packages for their analyses. For this, users need to set arguments that mirror their specific parameters. For example, to get comparable results one needs to use the same evolutionary model in pgls (e.g “lambda”, “BM”, etc), or the same metric for phylogenetic signal tests (K or lambda). See below for some examples:
 
 ``` r
 # 1. PGLS regression ----
