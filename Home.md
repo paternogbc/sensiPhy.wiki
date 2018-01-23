@@ -11,4 +11,4 @@
 
 #### Contribute with sensiPhy 
 
-* Open an issue if you find any problem while using the package or if you detect bugs or typos in the documentation (for additional information, see [[How to support sensiPhy]]).  
+* Open an [issue](https://github.com/paternogbc/sensiPhy/issues) if you find any problem while using the package or if you detect bugs or typos in the documentation (for additional information, see [[How to support sensiPhy]]).  
