@@ -56,7 +56,7 @@ lam$full.model.estimates
 # test for influential species:
 summary(lam)
 
-# run analysis (lambda):
+# run analysis (delta):
 del <- influ_phylm(log(gestaLen) ~ log(adultMass), phy = comp.dat$phy, 
                      data = comp.dat$data, model = "delta")
 # check full model estimates and compare to initial estimates:
@@ -71,7 +71,7 @@ library(phytools)
 library(sensiPhy)
 
 ### Estimate phylogenetic signal:
-# using picante
+# using picante (K)
 phylosignal(log(comp.dat$data$adultMass), comp.dat$phy, reps = 1000)
 
 # using phytools (K):
@@ -90,7 +90,8 @@ library(sensiPhy)
 data(alien)
 # Logtransform data
 comp.dat$data$logMass <- log(comp.dat$data$adultMass) 
-# Run sensitivity analysis:
+
+# Run sensitivity analysis (K):
 influ.k <- influ_physig("logMass", data = comp.dat$data, phy = comp.dat$phy, 
                       method = "K")
 # check full model estimates and compare to initial estimates:
@@ -98,7 +99,7 @@ influ.k$full.data.estimates
 # check for influential species:
 summary(influ.k)
 
-# Run sensitivity analysis:
+# Run sensitivity analysis (lambda):
 influ.lam <- influ_physig("logMass", data = comp.dat$data, phy = comp.dat$phy, 
                       method = "lambda")
 # check full model estimates and compare to initial estimates:
