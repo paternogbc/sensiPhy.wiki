@@ -49,4 +49,4 @@ The following links provide a quick tutorial to **sensiPhy** functions and their
 ## Useful information:
 
   * [[How long does it take?]]
-  * [[using sensiPhy with other software]]
+  * [[Using sensiPhy to analyse results from other packages]]
