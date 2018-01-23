@@ -1,14 +1,15 @@
-sensiPhy leverages comparative methods implemented in specific R packages:
-1. `phylolm` for pgls regressions
-2. `phytools` for phylogenetic signal estimates
-3. `geiger` for macroevolutionary models (continuous and discrete trait evolution)
+sensiPhy leverages comparative methods implemented in specific R packages:  
+1. `phylolm` for pgls regressions  
+2. `phytools` for phylogenetic signal estimates  
+3. `geiger` for macroevolutionary models (continuous and discrete trait evolution)  
 
 Nevertheless, users can still use sensiPhy to perform sensitivity analysis when they had performed their initial comparative analyses in another package. 
 
 For instance, if you have used `caper`, `phytools` or `gls` to fit your full models, you can still use `sensiPhy` to test the sensitivity of those models to multiple types of uncertainty. In order to do this, users will need to set arguments that mirror the specific parameters from their full analysis. For example, to compare results one needs to use the same evolutionary model in pgls (e.g “lambda”, “BM”, etc), or the same metric for phylogenetic signal tests (K or lambda). See below for some examples:
 
+## 1. PGLS regression
+
 ``` r
-# 1. PGLS regression ----
 ### prepare dataset for caper pgls:
 library(caper)
 library(phytools)
@@ -63,9 +64,12 @@ del <- influ_phylm(log(gestaLen) ~ log(adultMass), phy = comp.dat$phy,
 del$full.model.estimates
 # test for influential species:
 summary(del)
+```
 
-# 2. phylogenetic signal:-------------------------------------------------------
+## 2. phylogenetic signal
+
 ``` r
+# 2. phylogenetic signal:-------------------------------------------------------
 library(picante)
 library(phytools)
 library(sensiPhy)
